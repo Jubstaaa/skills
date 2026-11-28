@@ -49,8 +49,19 @@
                 {
                     "name": "taste-skill",
                     "marketplace": "taste-skill"
-                }
+                },
+                "security-audit"
             ]
+        },
+        {
+            "name": "security-audit",
+            "description": "Multi-phase security audit skill published by Cloudflare (MIT).",
+            "source": {
+                "source": "github",
+                "repo": "cloudflare/security-audit-skill"
+            },
+            "strict": false,
+            "skills": ["./skills/security-audit"]
         }
     ]
 }
