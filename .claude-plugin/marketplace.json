@@ -1,11 +1,56 @@
 {
     "name": "jubstaa-skills",
-    "owner": { "name": "Jubstaaa", "url": "https://github.com/Jubstaaa" },
+    "description": "Skills for Jubstaaa projects, bundled with the plugins used day to day.",
+    "owner": {
+        "name": "Jubstaaa",
+        "url": "https://github.com/Jubstaaa"
+    },
+    "allowCrossMarketplaceDependenciesOn": [
+        "addy-agent-skills",
+        "claude-plugins-official",
+        "cloudflare",
+        "taste-skill",
+        "wondelai-skills"
+    ],
     "plugins": [
         {
             "name": "jubstaa-skills",
             "source": "./",
-            "description": "Library-first, shared tooling, README and migration skills for Jubstaaa projects."
+            "description": "Library-first, shared tooling, README and migration skills for Jubstaaa projects.",
+            "dependencies": [
+                {
+                    "name": "agent-skills",
+                    "marketplace": "addy-agent-skills"
+                },
+                {
+                    "name": "cloudflare",
+                    "marketplace": "cloudflare"
+                },
+                {
+                    "name": "code-craftsmanship",
+                    "marketplace": "wondelai-skills"
+                },
+                {
+                    "name": "systems-architecture",
+                    "marketplace": "wondelai-skills"
+                },
+                {
+                    "name": "context7",
+                    "marketplace": "claude-plugins-official"
+                },
+                {
+                    "name": "security-guidance",
+                    "marketplace": "claude-plugins-official"
+                },
+                {
+                    "name": "typescript-lsp",
+                    "marketplace": "claude-plugins-official"
+                },
+                {
+                    "name": "taste-skill",
+                    "marketplace": "taste-skill"
+                }
+            ]
         }
     ]
 }
