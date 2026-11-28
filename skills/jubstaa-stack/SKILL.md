@@ -24,6 +24,7 @@ Shared pieces live in public repositories. Use them; do not copy their contents 
 - No prose comments in YAML; keep only version pins and tool directives.
 - Prettier: 4 spaces, no semicolons, single quotes. ESLint is type-aware and strict; fix findings, do not disable rules without a reason after `--`.
 - MIT license, `LICENSE` and `README.md` at the root, `packageManager` pinned in `package.json`.
+- Node: a `.node-version` file naming Node 24 or newer is the single source; CI (`node-version-file: .node-version`) and local tools read it. The depcruise configuration is `.dependency-cruiser.ts`.
 - Duplication: `jscpd` with `minTokens` 60 and a `threshold` of 3 or lower. Above 3 percent, remove the copies by changing the code; never raise the threshold or ignore real source.
 - Dependency rules: a repository's `.dependency-cruiser.cjs` extends `@jubstaa/config/dependency-cruiser` and adds only its own architecture rules. `eslint-plugin-depend` flags a dependency that has a native replacement.
 - CI: a pull-request workflow calls the shared `quality-gate` from a job named `gate`, followed by a job named `check` that `needs` it (and any extra job) and fails unless they all succeeded. Branch rulesets require the context `check`, which a reusable-workflow call cannot produce by itself.
