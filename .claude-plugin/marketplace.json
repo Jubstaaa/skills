@@ -50,8 +50,7 @@
                     "name": "taste-skill",
                     "marketplace": "taste-skill"
                 },
-                "security-audit",
-                "search-first"
+                "security-audit"
             ]
         },
         {
@@ -63,16 +62,6 @@
             },
             "strict": false,
             "skills": ["./skills/security-audit"]
-        },
-        {
-            "name": "search-first",
-            "description": "Research-before-coding workflow from ECC (MIT): search for existing tools before writing custom code.",
-            "source": {
-                "source": "github",
-                "repo": "affaan-m/ECC"
-            },
-            "strict": false,
-            "skills": ["./skills/search-first"]
         }
     ]
 }
