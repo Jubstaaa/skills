@@ -19,6 +19,7 @@ Shared pieces live in public repositories. Use them; do not copy their contents 
 
 ## Rules
 
+- Library first, for tooling and CI as much as for features: run the `search-first` skill before writing a script, check, workflow or config, and give the reason in the pull request when nothing fits. When a rule can be checked by a tool, add it to the shared lint or policy config instead of relying on memory.
 - Pin third-party actions to a full commit SHA with the version in a trailing comment.
 - No prose comments in YAML; keep only version pins and tool directives.
 - Prettier: 4 spaces, no semicolons, single quotes. ESLint is type-aware and strict; fix findings, do not disable rules without a reason after `--`.
