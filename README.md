@@ -22,7 +22,9 @@ Or copy a folder from `skills/` into `~/.claude/skills/`.
 
 ## New machine
 
-`settings.json` in this repository lists the marketplaces and plugins used day to day, this plugin included. Merge its two keys into `~/.claude/settings.json` on a new machine and Claude Code offers to install each marketplace and plugin on the next start. Nothing is copied: every plugin keeps coming from its own repository, so a marketplace refresh brings its updates, and new versions of this plugin arrive the same way.
+Installing `jubstaa-skills` also installs the plugins used day to day (`agent-skills`, `code-craftsmanship`, `systems-architecture`, `cloudflare`, `context7`, `security-guidance`, `typescript-lsp`, `taste-skill`), because they are declared as its dependencies and this marketplace allows depending on their marketplaces. Nothing is copied: each plugin keeps coming from its own repository, so updates arrive through a marketplace refresh.
+
+If a dependency does not install because its marketplace is unknown on the machine, merge `settings.json` into `~/.claude/settings.json` first: it lists every marketplace and enabled plugin.
 
 Two skills in `~/.claude/skills` (`reuse-before-build`, `security-audit`) are not from a marketplace this setup knows about, so they are not listed. Install them again from wherever they came from.
 
