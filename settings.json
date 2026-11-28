@@ -1,0 +1,36 @@
+{
+    "enabledPlugins": {
+        "agent-skills@addy-agent-skills": true,
+        "cloudflare@cloudflare": true,
+        "code-craftsmanship@wondelai-skills": true,
+        "context7@claude-plugins-official": true,
+        "jubstaa-skills@jubstaa-skills": true,
+        "security-guidance@claude-plugins-official": true,
+        "systems-architecture@wondelai-skills": true,
+        "taste-skill@taste-skill": true,
+        "typescript-lsp@claude-plugins-official": true
+    },
+    "extraKnownMarketplaces": {
+        "addy-agent-skills": {
+            "source": { "repo": "addyosmani/agent-skills", "source": "github" }
+        },
+        "claude-plugins-official": {
+            "source": {
+                "repo": "anthropics/claude-plugins-official",
+                "source": "github"
+            }
+        },
+        "cloudflare": {
+            "source": { "repo": "cloudflare/skills", "source": "github" }
+        },
+        "jubstaa-skills": {
+            "source": { "repo": "Jubstaaa/skills", "source": "github" }
+        },
+        "taste-skill": {
+            "source": { "repo": "Leonxlnx/taste-skill", "source": "github" }
+        },
+        "wondelai-skills": {
+            "source": { "repo": "wondelai/skills", "source": "github" }
+        }
+    }
+}
