@@ -1,0 +1,20 @@
+{
+    "name": "skills",
+    "version": "0.1.0",
+    "private": true,
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Jubstaaa/skills.git"
+    },
+    "type": "module",
+    "scripts": {
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "devDependencies": {
+        "@jubstaa/config": "^2.1.0",
+        "prettier": "^3.10.1"
+    },
+    "packageManager": "bun@1.4.5"
+}

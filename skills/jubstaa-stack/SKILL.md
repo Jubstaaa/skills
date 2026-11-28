@@ -1,0 +1,31 @@
+---
+name: jubstaa-stack
+description: Use when creating a repository or touching tooling, CI, release, dependency or formatting setup in a Jubstaaa project. Says which shared presets and workflows to use instead of local copies.
+---
+
+# Jubstaaa stack
+
+Shared pieces live in public repositories. Use them; do not copy their contents into a project.
+
+| Need                       | Use                                                                                                                                               |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ESLint, Prettier, tsconfig | `@jubstaa/config` (https://github.com/Jubstaaa/configs): `eslint/{base,library,next,node,react}`, `prettier`, `tsconfig/{base,library,next,node}` |
+| Dependency updates         | Renovate with `extends: ["github>Jubstaaa/configs"]`; no Dependabot update PRs                                                                    |
+| PR checks                  | Reusable workflows in https://github.com/Jubstaaa/deploy-actions: `quality-gate`, `doctor`, `pr-title`                                            |
+| Release                    | The `release-please` composite action of `deploy-actions`, authenticated with a GitHub App token, never a personal token                          |
+| Deploy                     | The `ssh`, `compose`, `static` and `cloudflare` composite actions of `deploy-actions`                                                             |
+| Branch and tag protection  | https://github.com/Jubstaaa/protect-main                                                                                                          |
+| Repository policy          | `jubstaa-doctor` from `@jubstaa/config`                                                                                                           |
+
+## Rules
+
+- Pin third-party actions to a full commit SHA with the version in a trailing comment.
+- No prose comments in YAML; keep only version pins and tool directives.
+- Prettier: 4 spaces, no semicolons, single quotes. ESLint is type-aware and strict; fix findings, do not disable rules without a reason after `--`.
+- MIT license, `LICENSE` and `README.md` at the root, `packageManager` pinned in `package.json`.
+- Secrets never go in chat, commits or workflow files; use repository secrets or a secret manager.
+- Do not add `CLAUDE.md`, `AGENTS.md` or ad hoc `docs/` folders to a project. The README is the project documentation.
+
+## When the shared piece is missing something
+
+Change the shared repository and release it, so every project benefits. Do not patch one project locally.
