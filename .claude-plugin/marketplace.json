@@ -1,0 +1,12 @@
+{
+    "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+    "name": "jubstaa-skills",
+    "owner": { "name": "Jubstaaa", "url": "https://github.com/Jubstaaa" },
+    "plugins": [
+        {
+            "name": "jubstaa-skills",
+            "source": "./",
+            "description": "Library-first, shared tooling, README and migration skills for Jubstaaa projects."
+        }
+    ]
+}

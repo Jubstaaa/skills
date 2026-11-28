@@ -4,7 +4,14 @@ Claude Code skills used across Jubstaaa projects: library-first development, the
 
 ## Getting started
 
-Install as a plugin from this repository, or copy a folder from `skills/` into `~/.claude/skills/`.
+Install as a plugin:
+
+```sh
+/plugin marketplace add Jubstaaa/skills
+/plugin install jubstaa-skills@jubstaa-skills
+```
+
+Or copy a folder from `skills/` into `~/.claude/skills/`.
 
 | Skill                       | Use it for                                                               |
 | --------------------------- | ------------------------------------------------------------------------ |
