@@ -15,7 +15,7 @@ Shared pieces live in public repositories. Use them; do not copy their contents 
 | Release                    | The `release-please` composite action of `deploy-actions`, authenticated with a GitHub App token, never a personal token                          |
 | Deploy                     | The `ssh`, `compose`, `static` and `cloudflare` composite actions of `deploy-actions`                                                             |
 | Branch and tag protection  | https://github.com/Jubstaaa/protect-main                                                                                                          |
-| Repository policy          | `jubstaa-doctor` from `@jubstaa/config`                                                                                                           |
+| Repository policy          | `alint` with the `alint.yml` ruleset of `@jubstaa/config`, run by the `doctor` workflow                                                           |
 
 ## Rules
 
