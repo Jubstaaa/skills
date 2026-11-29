@@ -24,6 +24,8 @@ Or copy a folder from `skills/` into `~/.claude/skills/`.
 
 Installing `jubstaa-skills` also installs the plugins used day to day (`agent-skills`, `code-craftsmanship`, `systems-architecture`, `cloudflare`, `context7`, `security-guidance`, `typescript-lsp`, `taste-skill`), and Cloudflare's `security-audit` skill, because they are declared as its dependencies and this marketplace allows depending on their marketplaces. Nothing is copied: each plugin keeps coming from its own repository, so updates arrive through a marketplace refresh.
 
+The plugin also carries the owner's standing rules (`rules.md`): a `SessionStart` and a `SubagentStart` hook add them to the main session and to every subagent, so the two commands above are all a new machine needs and no `CLAUDE.md` has to exist anywhere.
+
 If a dependency does not install because its marketplace is unknown on the machine, merge `settings.json` into `~/.claude/settings.json` first: it lists every marketplace and enabled plugin.
 
 `security-audit` comes from Cloudflare's `security-audit-skill` repository and is referenced by this marketplace, not copied.

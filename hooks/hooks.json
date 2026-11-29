@@ -1,0 +1,24 @@
+{
+    "hooks": {
+        "SessionStart": [
+            {
+                "hooks": [
+                    {
+                        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/context.mjs\" SessionStart",
+                        "type": "command"
+                    }
+                ]
+            }
+        ],
+        "SubagentStart": [
+            {
+                "hooks": [
+                    {
+                        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/context.mjs\" SubagentStart",
+                        "type": "command"
+                    }
+                ]
+            }
+        ]
+    }
+}

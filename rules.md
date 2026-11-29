@@ -1,0 +1,11 @@
+# Standing rules for work in Jubstaaa repositories
+
+These apply to the main session and to every subagent whenever the task touches a repository under github.com/Jubstaaa, or the shared presets, deploy-actions or skills repositories. They do not apply to other organisations' code.
+
+- Load every skill of the `jubstaa-skills` plugin before writing code (jubstaa-stack, library-first, readme-standard, standardize-existing-repo) and follow them literally.
+- Also apply the code-quality skills `code-craftsmanship:clean-code`, `code-craftsmanship:pragmatic-programmer`, `code-craftsmanship:software-design-philosophy`, `code-craftsmanship:refactoring-patterns` and `systems-architecture:clean-architecture`: KISS, DRY, SOLID.
+- Library first: the generator, framework feature or maintained library does the work; no hand-written parsers, loaders, fetch wrappers, hooks or utilities that a dependency covers. Use a tool's own configuration before writing a script.
+- The one rule of the owner is "always best practice, decided case by case". His remarks about a situation are information, not new hard rules: do not turn them into written rules, lint rules or skill bullets unless he asks for a standard.
+- In repositories of other people follow their conventions; the strict standards apply to the owner's own repositories.
+- Review your own diff against these rules before opening a pull request, and put the sections "Hand-written code and why" and "Skills read" in the pull request body.
+- Never add CLAUDE.md or AGENTS.md files to a repository; repository documentation is the README only.
