@@ -26,8 +26,9 @@ Shared pieces live in public repositories. Use them; do not copy their contents 
 - MIT license, `LICENSE` and `README.md` at the root, `packageManager` pinned in `package.json`.
 - Node: a `.node-version` file naming Node 26 or newer is the single source; private applications also state `"engines": {"node": ">=26"}`, published libraries keep the range their users need; CI (`node-version-file: .node-version`) and local tools read it. The depcruise configuration is `.dependency-cruiser.ts`, and a package that loads TypeScript configs sets `"type": "module"`. A workflow that runs Node tooling sets Node up from the file with `actions/setup-node`.
 - Duplication: `jscpd` with `minTokens` 60 and a `threshold` of 3 or lower. Above 3 percent, remove the copies by changing the code; never raise the threshold or ignore real source.
-- Dependency rules: a repository's `.dependency-cruiser.cjs` extends `@jubstaa/config/dependency-cruiser` and adds only its own architecture rules. `eslint-plugin-depend` flags a dependency that has a native replacement.
-- CI: a pull-request workflow calls the shared `quality-gate` from a job named `gate`, followed by a job named `check` that `needs` it (and any extra job) and fails unless they all succeeded. Branch rulesets require the context `check`, which a reusable-workflow call cannot produce by itself.
+- Dependency rules: a repository's `.dependency-cruiser.ts` extends `@jubstaa/config/dependency-cruiser` and adds only its own architecture rules. `eslint-plugin-depend` flags a dependency that has a native replacement.
+- CI: a pull-request workflow calls the shared `quality-gate` from a job named `gate`, followed by a job named `check` that `needs` it (and any extra job) and fails unless they all succeeded. The ruleset requires the context `check`, which a reusable-workflow call cannot produce by itself; any other job that must pass (e2e, image, docker) goes into `check`'s `needs`.
+- Size limits are lint errors from `@jubstaa/config` 3.9: complexity 15, depth 4, 5 parameters, 100 lines per function, 400 per file. Split the code; never raise a limit or disable the rule.
 - Secrets never go in chat, commits or workflow files; use repository secrets or a secret manager.
 - Do not add `CLAUDE.md`, `AGENTS.md` or ad hoc `docs/` folders to a project. The README is the project documentation.
 
@@ -35,11 +36,8 @@ Shared pieces live in public repositories. Use them; do not copy their contents 
 
 Change the shared repository and release it, so every project benefits. Do not patch one project locally.
 
-## Repository metadata
+## Repository settings
 
-Every repository, public or private, has a description, a homepage and topics. Check them with `gh repo view --json description,homepageUrl,repositoryTopics` when creating a repository.
+`protect-main` enforces them on every repository (daily and on demand): a description, a homepage and at least three topics, squash merges only, the head branch deleted after merge, and a branch ruleset that requires exactly the checks `check` and `title / title`. A repository without a job named `check` is reported, so add the aggregator job first. Do not configure these by hand.
 
-- Description: one sentence in English, sentence case, ending with a period, about 60 to 120 characters, no emoji and no dashes. Say what it is and does; the stack belongs in the topics.
-- Homepage: the production site; for an extension its store page; for a package its npm page; for a tool without a site its README (`https://github.com/<owner>/<repo>#readme`). Never empty.
-- Topics: at least three, lower case, describing the domain and the stack.
-- Branches: only the default branch lives on. Squash-merge, delete the head branch after merge, and let Renovate manage its own branches.
+What the tool cannot judge is the wording: the description is one English sentence in sentence case, ending with a period, about 60 to 120 characters, saying what the project is and does (the stack belongs in the topics).
