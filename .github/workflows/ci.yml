@@ -1,0 +1,34 @@
+name: CI
+
+on:
+    pull_request:
+    push:
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    gate:
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@bbf771c39e028fce882239cb12d897e14decae60 # v2.6.0
+        with:
+            lint: false
+            typecheck: false
+            test: false
+            audit: false
+            knip: false
+            jscpd: false
+            depcruise: false
+            build: false
+            trivy: false
+            gitleaks: true
+
+    check:
+        needs: [gate]
+        if: ${{ !cancelled() }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 2
+        steps:
+            - env:
+                  GATE_RESULT: ${{ needs.gate.result }}
+              run: test "$GATE_RESULT" = success
