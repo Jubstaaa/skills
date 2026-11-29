@@ -34,3 +34,12 @@ Shared pieces live in public repositories. Use them; do not copy their contents 
 ## When the shared piece is missing something
 
 Change the shared repository and release it, so every project benefits. Do not patch one project locally.
+
+## Repository metadata
+
+Every repository, public or private, has a description, a homepage and topics. Check them with `gh repo view --json description,homepageUrl,repositoryTopics` when creating a repository.
+
+- Description: one sentence in English, sentence case, ending with a period, about 60 to 120 characters, no emoji and no dashes. Say what it is and does; the stack belongs in the topics.
+- Homepage: the production site; for an extension its store page; for a package its npm page; for a tool without a site its README (`https://github.com/<owner>/<repo>#readme`). Never empty.
+- Topics: at least three, lower case, describing the domain and the stack.
+- Branches: only the default branch lives on. Squash-merge, delete the head branch after merge, and let Renovate manage its own branches.
