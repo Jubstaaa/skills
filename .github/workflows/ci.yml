@@ -10,7 +10,7 @@ permissions:
 
 jobs:
     gate:
-        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@bbf771c39e028fce882239cb12d897e14decae60 # v2.6.0
+        uses: Jubstaaa/deploy-actions/.github/workflows/quality-gate.yml@c5c21d0707f8a93dcf1d201e886313addef86301 # v3.0.1
         with:
             lint: false
             typecheck: false
