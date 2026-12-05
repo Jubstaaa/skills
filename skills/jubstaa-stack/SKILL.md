@@ -16,6 +16,7 @@ Shared pieces live in public repositories. Use them; do not copy their contents 
 | Deploy                     | The `ssh`, `compose`, `static` and `cloudflare` composite actions of `deploy-actions`                                                             |
 | Branch and tag protection  | https://github.com/Jubstaaa/protect-main                                                                                                          |
 | Repository policy          | `alint` with the `alint.yml` ruleset of `@jubstaa/config`, run by the `doctor` workflow                                                           |
+| Performance checks         | Public web pages: Lighthouse CI score assertions. Published libraries and apps behind a login: `size-limit` with `@jubstaa/config/size-limit`     |
 
 ## Rules
 
@@ -28,6 +29,7 @@ Shared pieces live in public repositories. Use them; do not copy their contents 
 - Dockerfiles are linted by hadolint (gate) with the shared `hadolint.yaml` of `@jubstaa/config`; a repository that has its own `.hadolint.yaml` replaces it. An image that serves HTTP has a `HEALTHCHECK` and opts in to the rule with `override: {error: [DL3057]}` in `.hadolint.yaml`. Run as a non-root `USER`.
 - Synced files: `standard.yml`, `release-please.yml` and `rollback.yml` come from `sync/` in `deploy-actions`, which opens the sync pull requests. Never edit them in a repository by hand; change the source in `deploy-actions`.
 - Someone else's repository: follow its conventions (structure, naming, comment style, no tests or tooling it does not have), keep the diff small, and list its problems for its owner instead of fixing them.
+- Performance: a public page is checked by what its visitors get, so it has Lighthouse CI score assertions and no bundle-size budget. `size-limit` is for what Lighthouse cannot measure: the install size of a published library, and apps behind a login that Lighthouse cannot reach without a scripted sign-in.
 - Secrets never go in chat, commits or workflow files; use repository secrets or a secret manager.
 
 ## When the shared piece is missing something
