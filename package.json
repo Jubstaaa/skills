@@ -2,11 +2,11 @@
     "name": "skills",
     "version": "0.1.0",
     "private": true,
-    "license": "MIT",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/Jubstaaa/skills.git"
     },
+    "license": "MIT",
     "type": "module",
     "scripts": {
         "format": "prettier --write .",
