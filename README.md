@@ -26,6 +26,8 @@ Installing `jubstaa-skills` also installs the plugins used day to day (`agent-sk
 
 The plugin also carries the owner's standing rules (`rules.md`): a `SessionStart` and a `SubagentStart` hook add them to the main session and to every subagent, so the two commands above are all a new machine needs and no `CLAUDE.md` has to exist anywhere.
 
+The plugin also starts the GitHub and DigitalOcean MCP servers (`.mcp.json`); Cloudflare's comes with the `cloudflare` dependency. Their tokens are read from the environment, never stored in a file: export `GITHUB_MCP_TOKEN` (a fine-grained GitHub token) and `DIGITALOCEAN_API_TOKEN` in the shell profile, and remove any copies of these servers from `~/.claude.json` so they are not loaded twice.
+
 If a dependency does not install because its marketplace is unknown on the machine, merge `settings.json` into `~/.claude/settings.json` first: it lists every marketplace and enabled plugin.
 
 `security-audit` comes from Cloudflare's `security-audit-skill` repository and is referenced by this marketplace, not copied.
