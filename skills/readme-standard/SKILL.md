@@ -7,16 +7,16 @@ description: Use when creating or editing a README.md in a Jubstaaa project. Def
 
 The README is the only project documentation: no `docs/` folder, no `CLAUDE.md` or `AGENTS.md`. Write in English, plain headings, no emoji, no badges wall.
 
+One README per repository. A folder gets its own README only when it is a published package inside a monorepo, because the registry shows that file.
+
 ## Structure
 
-1. `# name` on the first line, then one sentence saying what it is and who it is for.
-2. `## Features` (optional): a short list of what it does, only for libraries and apps people choose between.
-3. `## Architecture`: how the project is built, in every README. A Mermaid diagram (`flowchart` for apps, services and packages and the arrows between them; `sequenceDiagram` only when a flow is the point), then two to five lines on the parts, where data lives and what runs where. Show the real pieces (apps, packages, servers, queues, external services), not the folder tree; one diagram, kept small enough to read on GitHub.
-4. `## Getting started`: prerequisites, install and the single command that runs it locally. Add `### Environment` with a table of variables (name, purpose, example without secrets).
-5. `## Usage` (libraries, CLIs, actions): the smallest working example, then inputs and options.
-6. `## Development`: how to run lint, typecheck, test and build.
-7. `## Deployment` (only if the repository deploys): how it ships and how to roll back.
-8. `## License`: `MIT`, linked to `LICENSE`. The section is always last and spelled License.
+1. `# name` on the first line, then one sentence saying what it does and who it is for.
+2. `## Architecture` only when the repository has more than one deployable part (for example web, API and worker): one small Mermaid `flowchart` of those parts and the services between them, then at most three lines. Leave it out otherwise.
+3. `## Getting started`: the single command that runs it locally (`docker compose up --watch`, or the documented exception command), then `### Environment` with a table of variables (name, purpose, example without secrets).
+4. `## Usage` (libraries, CLIs, actions): the smallest working example, then inputs and options.
+5. `## Deployment` (only if the repository deploys): how it ships and how to roll back.
+6. `## License`: `MIT`, linked to `LICENSE`. The section is always last and spelled License.
 
 Keep a section only when it has content. Do not rename them: `Running it`, `Stack`, `Tech Stack`, `Setup` and `Licence` all become the headings above.
 
@@ -24,6 +24,6 @@ Keep a section only when it has content. Do not rename them: `Running it`, `Stac
 
 - Commands are copy-pasteable and tested. State versions only where they matter.
 - Every claim about behavior is verified against the code; remove sections that drift.
+- No rationale essays or history: why a choice was made belongs in the pull request or a code comment.
 - Privacy or security notes that a store or a user needs stay in the README under their own `##` heading, placed before `## License`.
-- Link to the source of truth instead of repeating it.
-- Short beats complete: no lists of every file, script or dependency, no restated config, nothing a reader can see in `package.json` or the code.
+- Link to the source of truth instead of repeating it: no lists of every file, script or dependency, no restated config.

@@ -23,7 +23,6 @@ Run the existing tests first and note failures that already exist. If a workspac
 ## 4. Known autofix hazards
 
 - **Sorted object keys** change observable order: JSON bodies, query strings built from objects, error messages built from `Object.keys`, drizzle `select` projections read as arrays. A later computed key that must override an earlier one gets moved first, which silently drops the override. Restructure (`query.set(key, value)` after construction) instead of accepting the reorder.
-- **Removed comments**: lint rules that forbid comments delete explanations. Keep any needed meaning in names, types or the pull request.
 - **Removing `?.` and `??`** is only safe where the type is truly non-nullable. Data from JSON, storage, the DOM, env or a database may violate its type; fix the type instead of deleting the guard.
 - **Non-null assertions** replaced by throws change failure mode; mention them in the pull request.
 - **`exactOptionalPropertyTypes`** needs `| undefined` on optional props that receive `undefined`; prefer conditional spreads at call sites for third-party props.
