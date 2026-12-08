@@ -1,6 +1,6 @@
 # skills
 
-Claude Code skills used across Jubstaaa projects: library-first development, the shared tooling stack, moving existing repositories to stricter presets, and a single README standard.
+Claude Code plugin for Jubstaaa projects: the skills (library-first development, the shared tooling stack, moving existing repositories to stricter presets, a single README standard), the owner's standing rules added to every session by hooks, the MCP servers used day to day, and the day-to-day plugins as dependencies.
 
 ## Architecture
 
@@ -10,22 +10,15 @@ flowchart LR
     plugin --> skills[skills/]
     plugin --> hooks[SessionStart and SubagentStart hooks]
     hooks -->|scripts/context.mjs| rules[rules.md into every session]
-    plugin --> mcp[GitHub and DigitalOcean MCP servers]
+    plugin --> mcp[MCP servers: GitHub, DigitalOcean x2, Chrome DevTools, GlitchTip]
     plugin --> deps[Dependency plugins from their own marketplaces]
 ```
 
-One plugin carries the skills, the owner's standing rules and the MCP servers, and declares the day-to-day plugins as dependencies instead of copying them, so each keeps updating from its own repository. The hooks add `rules.md` to the main session and every subagent, so no `CLAUDE.md` has to exist anywhere.
+The MCP servers and their token options are declared in `.claude-plugin/plugin.json`; tokens live in the system credential store, never in the repository.
 
 ## Getting started
 
-Install as a plugin:
-
-```sh
-/plugin marketplace add Jubstaaa/skills
-/plugin install jubstaa-skills@jubstaa-skills
-```
-
-Or copy a folder from `skills/` into `~/.claude/skills/`.
+Install it as a plugin (steps under [New machine](#new-machine)), or copy a folder from `skills/` into `~/.claude/skills/`.
 
 | Skill                       | Use it for                                                               |
 | --------------------------- | ------------------------------------------------------------------------ |
@@ -36,13 +29,25 @@ Or copy a folder from `skills/` into `~/.claude/skills/`.
 
 ### New machine
 
-Installing `jubstaa-skills` also installs the plugins used day to day (`agent-skills`, `code-craftsmanship`, `systems-architecture`, `cloudflare`, `context7`, `security-guidance`, `typescript-lsp`, `taste-skill`), and Cloudflare's `security-audit` skill, because they are declared as its dependencies and this marketplace allows depending on their marketplaces. Nothing is copied: each plugin keeps coming from its own repository, so updates arrive through a marketplace refresh.
+1. Restore `~/.claude/settings.json` from the private dotfiles repository first: its `extraKnownMarketplaces` lets the dependency plugins (`agent-skills`, `code-craftsmanship`, `systems-architecture`, `cloudflare`, `context7`, `security-guidance`, `typescript-lsp`, `taste-skill`, `security-audit`) install. Each keeps coming from its own repository.
+2. Install inside a Claude Code session, which asks for the three tokens and keeps them in the system credential store, never in a file:
 
-The plugin also starts the GitHub and DigitalOcean MCP servers (`.mcp.json`); Cloudflare's comes with the `cloudflare` dependency. Their tokens are read from the environment, never stored in a file: export `GITHUB_MCP_TOKEN` (a fine-grained GitHub token) and `DIGITALOCEAN_API_TOKEN` in the shell profile, and remove any copies of these servers from `~/.claude.json` so they are not loaded twice.
+    ```sh
+    /plugin marketplace add Jubstaaa/skills
+    /plugin install jubstaa-skills@jubstaa-skills
+    ```
 
-If a dependency does not install because its marketplace is unknown on the machine, merge `settings.json` into `~/.claude/settings.json` first: it lists every marketplace and enabled plugin.
+    | Option                        | Token                                               |
+    | ----------------------------- | --------------------------------------------------- |
+    | `github_token`                | Fine-grained GitHub token for the GitHub MCP server |
+    | `digitalocean_token`          | DigitalOcean API token, default team                |
+    | `digitalocean_prosbase_token` | DigitalOcean API token, `prosbase` team             |
 
-`security-audit` comes from Cloudflare's `security-audit-skill` repository and is referenced by this marketplace, not copied.
+    Change them later with `/plugin configure jubstaa-skills@jubstaa-skills`, then restart Claude Code.
+
+3. Open `/mcp` and authenticate `glitchtip` in the browser (OAuth, no stored token). `chrome-devtools` needs Chrome installed; Cloudflare's server comes with the `cloudflare` dependency.
+4. On a machine that had these servers configured by hand, remove `github`, `digitalocean` and `digitalocean-prosbase` from `~/.claude.json` so they do not load twice.
+5. Turn on auto-update for this marketplace in `/plugin` (Marketplaces tab); third-party marketplaces do not auto-update by default. Refresh by hand with `/plugin marketplace update jubstaa-skills`.
 
 ## Development
 
