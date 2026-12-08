@@ -31,4 +31,4 @@ Run the existing tests first and note failures that already exist. If a workspac
 
 ## 5. Verify and ship
 
-Run format check, lint, typecheck, tests, build, knip, jscpd, depcruise, alint (`uvx alint check -c node_modules/@jubstaa/config/alint.yml`), actionlint, zizmor and hadolint: the same steps as the `quality-gate`. Do not hand-edit `standard.yml`, `release-please.yml` or `rollback.yml`: they sync from `deploy-actions`. A repository that reads credentials from the environment needs a `.env.example`. In the pull request list the behavior-relevant changes and every lint disable with its reason. For a repository that deploys on merge, get explicit approval before merging.
+Run format check, lint, typecheck, tests, build, knip, jscpd, depcruise, alint (`uvx alint check -c node_modules/@jubstaa/config/alint.yml`), actionlint, zizmor and hadolint: the same steps as the `quality-gate`. A repository that reads credentials from the environment needs a `.env.example`. In the pull request list the behavior-relevant changes and every lint disable with its reason. For a repository that deploys on merge, get explicit approval before merging.
