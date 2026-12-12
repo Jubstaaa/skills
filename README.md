@@ -57,8 +57,10 @@ The dependency plugins cover the rest of a one-person company:
 
 ```sh
 bun install
-bun run format:check
+bun run verify
 ```
+
+release-please cuts each release from the conventional commits on `main` once CI passed, and writes the version into `plugin.json` and `marketplace.json`; never bump them by hand. A `feat` or `fix` is a change to what the plugin ships (skills, rules, hooks, MCP servers, plugin sources); CI and Renovate config are `ci` or `chore`.
 
 Every third-party source in `marketplace.json` is pinned to a commit (`ref` and `sha`); Renovate opens one pull request per repository when its branch moves. Claude Code also loads a source's whole `skills/` folder and its `.mcp.json`, whatever the entry lists, so a skill taken from a larger repository (Vercel, Supabase) points `git-subdir` at that one skill folder with `skills: ["./"]`. The wondel.ai entries list their skill folders here (`strict: false`), copied from the upstream marketplace: when Renovate bumps that repository, compare the upstream list and add new folders in the same pull request, or the new skills do not install. `claude plugin details <name>@jubstaa-skills` shows what a plugin actually loads.
 

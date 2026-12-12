@@ -9,7 +9,8 @@
     "type": "module",
     "scripts": {
         "format": "prettier --write .",
-        "format:check": "prettier --check ."
+        "format:check": "prettier --check .",
+        "verify": "bun run format:check"
     },
     "devDependencies": {
         "@jubstaa/config": "^4.1.1",
