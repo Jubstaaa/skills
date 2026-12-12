@@ -28,7 +28,9 @@
             "description": "Multi-phase security audit skill published by Cloudflare (MIT).",
             "source": {
                 "source": "url",
-                "url": "https://github.com/cloudflare/security-audit-skill.git"
+                "url": "https://github.com/cloudflare/security-audit-skill.git",
+                "ref": "main",
+                "sha": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6"
             },
             "strict": false,
             "skills": ["./skills/security-audit"]
@@ -38,7 +40,9 @@
             "description": "Engineering workflow skills by Addy Osmani (MIT).",
             "source": {
                 "source": "url",
-                "url": "https://github.com/addyosmani/agent-skills.git"
+                "url": "https://github.com/addyosmani/agent-skills.git",
+                "ref": "main",
+                "sha": "57d90c8b288b6d87787e6451f24af6e095ef4488"
             }
         },
         {
@@ -46,7 +50,9 @@
             "description": "Cloudflare developer platform skills and MCP server, published by Cloudflare.",
             "source": {
                 "source": "url",
-                "url": "https://github.com/cloudflare/skills.git"
+                "url": "https://github.com/cloudflare/skills.git",
+                "ref": "main",
+                "sha": "a1a43d22585ad23bc4e51dc45dd70be030315939"
             }
         },
         {
@@ -54,7 +60,9 @@
             "description": "Clean code and refactoring skills by wondel.ai (MIT).",
             "source": {
                 "source": "url",
-                "url": "https://github.com/wondelai/skills.git"
+                "url": "https://github.com/wondelai/skills.git",
+                "ref": "main",
+                "sha": "436074a61568d7805e94607bdedec4a73784a6da"
             },
             "strict": false,
             "skills": [
@@ -73,7 +81,9 @@
             "description": "Systems architecture skills by wondel.ai (MIT).",
             "source": {
                 "source": "url",
-                "url": "https://github.com/wondelai/skills.git"
+                "url": "https://github.com/wondelai/skills.git",
+                "ref": "main",
+                "sha": "436074a61568d7805e94607bdedec4a73784a6da"
             },
             "strict": false,
             "skills": [
@@ -90,7 +100,9 @@
             "description": "Frontend design taste skill by Leonxlnx (MIT).",
             "source": {
                 "source": "url",
-                "url": "https://github.com/Leonxlnx/taste-skill.git"
+                "url": "https://github.com/Leonxlnx/taste-skill.git",
+                "ref": "main",
+                "sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0"
             },
             "skills": ["./skills/taste-skill"]
         },
@@ -100,7 +112,9 @@
             "source": {
                 "source": "git-subdir",
                 "url": "https://github.com/anthropics/claude-plugins-official.git",
-                "path": "external_plugins/context7"
+                "path": "external_plugins/context7",
+                "ref": "main",
+                "sha": "c976f697a0dd0ea98e9836908c6954f490674239"
             }
         },
         {
@@ -109,7 +123,9 @@
             "source": {
                 "source": "git-subdir",
                 "url": "https://github.com/anthropics/claude-plugins-official.git",
-                "path": "plugins/security-guidance"
+                "path": "plugins/security-guidance",
+                "ref": "main",
+                "sha": "c976f697a0dd0ea98e9836908c6954f490674239"
             }
         },
         {
@@ -118,7 +134,9 @@
             "source": {
                 "source": "git-subdir",
                 "url": "https://github.com/anthropics/claude-plugins-official.git",
-                "path": "plugins/typescript-lsp"
+                "path": "plugins/typescript-lsp",
+                "ref": "main",
+                "sha": "c976f697a0dd0ea98e9836908c6954f490674239"
             },
             "strict": false,
             "lspServers": {

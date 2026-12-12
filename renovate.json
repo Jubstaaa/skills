@@ -9,6 +9,14 @@
                 "\"(?<depName>@?[a-z0-9][a-z0-9./-]*)@(?<currentValue>\\d+\\.\\d+\\.\\d+)\""
             ],
             "datasourceTemplate": "npm"
+        },
+        {
+            "customType": "regex",
+            "managerFilePatterns": ["/^\\.claude-plugin/marketplace\\.json$/"],
+            "matchStrings": [
+                "\"url\":\\s*\"(?<depName>https://[^\"]+\\.git)\",(?:\\s*\"path\":\\s*\"[^\"]+\",)?\\s*\"ref\":\\s*\"(?<currentValue>[^\"]+)\",\\s*\"sha\":\\s*\"(?<currentDigest>[0-9a-f]{40})\""
+            ],
+            "datasourceTemplate": "git-refs"
         }
     ]
 }
