@@ -5,52 +5,21 @@
         "name": "Jubstaaa",
         "url": "https://github.com/Jubstaaa"
     },
-    "allowCrossMarketplaceDependenciesOn": [
-        "addy-agent-skills",
-        "claude-plugins-official",
-        "cloudflare",
-        "taste-skill",
-        "wondelai-skills"
-    ],
     "plugins": [
         {
             "name": "jubstaa-skills",
             "source": "./",
-            "version": "0.13.0",
+            "version": "0.14.0",
             "description": "Library-first, shared tooling, README and migration skills for Jubstaaa projects.",
             "dependencies": [
-                {
-                    "name": "agent-skills",
-                    "marketplace": "addy-agent-skills"
-                },
-                {
-                    "name": "cloudflare",
-                    "marketplace": "cloudflare"
-                },
-                {
-                    "name": "code-craftsmanship",
-                    "marketplace": "wondelai-skills"
-                },
-                {
-                    "name": "systems-architecture",
-                    "marketplace": "wondelai-skills"
-                },
-                {
-                    "name": "context7",
-                    "marketplace": "claude-plugins-official"
-                },
-                {
-                    "name": "security-guidance",
-                    "marketplace": "claude-plugins-official"
-                },
-                {
-                    "name": "typescript-lsp",
-                    "marketplace": "claude-plugins-official"
-                },
-                {
-                    "name": "taste-skill",
-                    "marketplace": "taste-skill"
-                },
+                "agent-skills",
+                "cloudflare",
+                "code-craftsmanship",
+                "systems-architecture",
+                "context7",
+                "security-guidance",
+                "typescript-lsp",
+                "taste-skill",
                 "security-audit"
             ]
         },
@@ -58,11 +27,134 @@
             "name": "security-audit",
             "description": "Multi-phase security audit skill published by Cloudflare (MIT).",
             "source": {
-                "source": "github",
-                "repo": "cloudflare/security-audit-skill"
+                "source": "url",
+                "url": "https://github.com/cloudflare/security-audit-skill.git",
+                "ref": "main",
+                "sha": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6"
             },
             "strict": false,
             "skills": ["./skills/security-audit"]
+        },
+        {
+            "name": "agent-skills",
+            "description": "Engineering workflow skills by Addy Osmani (MIT).",
+            "source": {
+                "source": "url",
+                "url": "https://github.com/addyosmani/agent-skills.git",
+                "ref": "main",
+                "sha": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+            }
+        },
+        {
+            "name": "cloudflare",
+            "description": "Cloudflare developer platform skills and MCP server, published by Cloudflare.",
+            "source": {
+                "source": "url",
+                "url": "https://github.com/cloudflare/skills.git",
+                "ref": "main",
+                "sha": "a1a43d22585ad23bc4e51dc45dd70be030315939"
+            }
+        },
+        {
+            "name": "code-craftsmanship",
+            "description": "Clean code and refactoring skills by wondel.ai (MIT).",
+            "source": {
+                "source": "url",
+                "url": "https://github.com/wondelai/skills.git",
+                "ref": "main",
+                "sha": "436074a61568d7805e94607bdedec4a73784a6da"
+            },
+            "strict": false,
+            "skills": [
+                "./clean-code",
+                "./refactoring-patterns",
+                "./software-design-philosophy",
+                "./pragmatic-programmer",
+                "./domain-driven-design",
+                "./working-with-legacy-code",
+                "./technical-documentation",
+                "./harness-audit"
+            ]
+        },
+        {
+            "name": "systems-architecture",
+            "description": "Systems architecture skills by wondel.ai (MIT).",
+            "source": {
+                "source": "url",
+                "url": "https://github.com/wondelai/skills.git",
+                "ref": "main",
+                "sha": "436074a61568d7805e94607bdedec4a73784a6da"
+            },
+            "strict": false,
+            "skills": [
+                "./ddia-systems",
+                "./system-design",
+                "./clean-architecture",
+                "./release-it",
+                "./high-perf-browser",
+                "./team-topologies"
+            ]
+        },
+        {
+            "name": "taste-skill",
+            "description": "Frontend design taste skill by Leonxlnx (MIT).",
+            "source": {
+                "source": "url",
+                "url": "https://github.com/Leonxlnx/taste-skill.git",
+                "ref": "main",
+                "sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0"
+            },
+            "skills": ["./skills/taste-skill"]
+        },
+        {
+            "name": "context7",
+            "description": "Up-to-date library documentation, from Anthropic's official marketplace.",
+            "source": {
+                "source": "git-subdir",
+                "url": "https://github.com/anthropics/claude-plugins-official.git",
+                "path": "external_plugins/context7",
+                "ref": "main",
+                "sha": "c976f697a0dd0ea98e9836908c6954f490674239"
+            }
+        },
+        {
+            "name": "security-guidance",
+            "description": "Security guidance hooks, from Anthropic's official marketplace.",
+            "source": {
+                "source": "git-subdir",
+                "url": "https://github.com/anthropics/claude-plugins-official.git",
+                "path": "plugins/security-guidance",
+                "ref": "main",
+                "sha": "c976f697a0dd0ea98e9836908c6954f490674239"
+            }
+        },
+        {
+            "name": "typescript-lsp",
+            "description": "TypeScript language server, from Anthropic's official marketplace.",
+            "source": {
+                "source": "git-subdir",
+                "url": "https://github.com/anthropics/claude-plugins-official.git",
+                "path": "plugins/typescript-lsp",
+                "ref": "main",
+                "sha": "c976f697a0dd0ea98e9836908c6954f490674239"
+            },
+            "strict": false,
+            "lspServers": {
+                "typescript": {
+                    "command": "typescript-language-server",
+                    "args": ["--stdio"],
+                    "extensionToLanguage": {
+                        ".ts": "typescript",
+                        ".tsx": "typescriptreact",
+                        ".js": "javascript",
+                        ".jsx": "javascriptreact",
+                        ".mts": "typescript",
+                        ".cts": "typescript",
+                        ".mjs": "javascript",
+                        ".cjs": "javascript"
+                    }
+                }
+            }
         }
     ]
 }

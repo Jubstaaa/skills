@@ -31,8 +31,7 @@ Install it as a plugin (steps under [New machine](#new-machine)), or copy a fold
 
 ### New machine
 
-1. Restore `~/.claude/settings.json` from the private dotfiles repository first: its `extraKnownMarketplaces` lets the dependency plugins (`agent-skills`, `code-craftsmanship`, `systems-architecture`, `cloudflare`, `context7`, `security-guidance`, `typescript-lsp`, `taste-skill`, `security-audit`) install. Each keeps coming from its own repository.
-2. Install inside a Claude Code session, which asks for the three tokens and keeps them in the system credential store, never in a file:
+1. Install inside a Claude Code session, which asks for the three tokens and keeps them in the system credential store, never in a file. The dependency plugins are listed in this marketplace too, so no other marketplace has to be added first:
 
     ```sh
     /plugin marketplace add Jubstaaa/skills
@@ -47,6 +46,7 @@ Install it as a plugin (steps under [New machine](#new-machine)), or copy a fold
 
     Change them later with `/plugin configure jubstaa-skills@jubstaa-skills`, then restart Claude Code.
 
+2. On a machine that installed the dependency plugins from their own marketplaces before 0.14.0, uninstall those copies in `/plugin` (Installed tab) so each skill loads once.
 3. Open `/mcp` and authenticate `glitchtip` in the browser (OAuth, no stored token). `chrome-devtools` needs Chrome installed; Cloudflare's server comes with the `cloudflare` dependency.
 4. On a machine that had these servers configured by hand, remove `github`, `digitalocean` and `digitalocean-prosbase` from `~/.claude.json` so they do not load twice.
 5. Turn on auto-update for this marketplace in `/plugin` (Marketplaces tab); third-party marketplaces do not auto-update by default. Refresh by hand with `/plugin marketplace update jubstaa-skills`.
