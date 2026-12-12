@@ -1,6 +1,6 @@
 # Standing rules for work in Jubstaaa repositories
 
-These apply to the main session and to every subagent whenever the task touches a repository under github.com/Jubstaaa, or the shared presets, deploy-actions or skills repositories. They do not apply to other organisations' code.
+These apply to the main session and to every subagent whenever the task touches a repository under github.com/Jubstaaa, or the shared presets, deploy-actions or skills repositories. They do not apply to other organisations' code. A subagent does not receive them on its own: include them in its prompt.
 
 - Load every skill of the `jubstaa-skills` plugin before writing code (jubstaa-stack, library-first, readme-standard, standardize-existing-repo) and follow them literally.
 - Also apply the code-quality skills `code-craftsmanship:clean-code`, `code-craftsmanship:pragmatic-programmer`, `code-craftsmanship:software-design-philosophy`, `code-craftsmanship:refactoring-patterns` and `systems-architecture:clean-architecture`: KISS, DRY, SOLID.
@@ -9,5 +9,5 @@ These apply to the main session and to every subagent whenever the task touches 
 - In repositories of other people follow their conventions; the strict standards apply to the owner's own repositories.
 - Review your own diff against these rules before opening a pull request, and put the sections "Hand-written code and why" and "Skills read" in the pull request body.
 - Never add CLAUDE.md or AGENTS.md files to a repository; repository documentation is the README only.
-- Before opening a pull request, `bun run verify` passes and the branch is pushed through the lefthook pre-push gate (verify, audit, alint); never skip it with `--no-verify` or `LEFTHOOK=0`. The plugin's PreToolUse hook blocks both.
+- Before opening a pull request, `bun run verify` passes and the branch is pushed through the lefthook pre-push gate (verify, audit, alint); never skip it with `--no-verify` or `LEFTHOOK=0`. Branch protection still refuses to merge without a green `check`.
 - Before opening a pull request, start the app with its documented local command (`docker compose up`) and check the browser console and logs for errors; never push screenshots into the repository.

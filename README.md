@@ -1,6 +1,6 @@
 # skills
 
-Claude Code plugin for Jubstaaa projects: the skills (library-first development, the shared tooling stack, moving existing repositories to stricter presets, a single README standard), the owner's standing rules added to every session by hooks, a PreToolUse hook that blocks skipping the pre-push gate, the MCP servers used day to day, and the day-to-day plugins as dependencies.
+Claude Code plugin for Jubstaaa projects: the skills (library-first development, the shared tooling stack, moving existing repositories to stricter presets, a single README standard), the owner's standing rules added to every session by a SessionStart hook, the MCP servers used day to day, and the day-to-day plugins as dependencies.
 
 ## Architecture
 
@@ -8,12 +8,10 @@ Claude Code plugin for Jubstaaa projects: the skills (library-first development,
 flowchart LR
     market[Marketplace .claude-plugin] --> plugin[jubstaa-skills plugin]
     plugin --> skills[skills/]
-    plugin --> hooks[SessionStart and SubagentStart hooks]
-    hooks -->|scripts/context.mjs| rules[rules.md into every session]
-    plugin --> guard[PreToolUse hook]
-    guard -->|scripts/guard.mjs| block[blocks skipping the git hooks and GitHub MCP writes]
+    plugin --> hooks[SessionStart hook]
+    hooks -->|cat| rules[rules.md into every session]
     plugin --> mcp[MCP servers: DigitalOcean, Chrome DevTools, GlitchTip]
-    plugin --> deps[Dependency plugins from their own marketplaces]
+    plugin --> deps[Dependency plugins, pinned in this marketplace]
 ```
 
 The MCP servers are declared in `.claude-plugin/plugin.json`. None takes a stored token: the remote ones sign in with OAuth in the browser, and GitHub work goes through the `gh` CLI, which keeps its own OAuth login.
