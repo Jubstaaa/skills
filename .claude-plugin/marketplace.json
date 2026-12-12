@@ -16,7 +16,7 @@
         {
             "name": "jubstaa-skills",
             "source": "./",
-            "version": "0.13.0",
+            "version": "0.13.1",
             "description": "Library-first, shared tooling, README and migration skills for Jubstaaa projects.",
             "dependencies": [
                 {

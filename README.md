@@ -31,13 +31,20 @@ Install it as a plugin (steps under [New machine](#new-machine)), or copy a fold
 
 ### New machine
 
-1. Restore `~/.claude/settings.json` from the private dotfiles repository first: its `extraKnownMarketplaces` lets the dependency plugins (`agent-skills`, `code-craftsmanship`, `systems-architecture`, `cloudflare`, `context7`, `security-guidance`, `typescript-lsp`, `taste-skill`, `security-audit`) install. Each keeps coming from its own repository.
-2. Install inside a Claude Code session, which asks for the three tokens and keeps them in the system credential store, never in a file:
+1. Install [Claude Code](https://code.claude.com/docs/en/setup) and Node.js.
+2. Run the setup script once. It adds the marketplaces the dependency plugins come from (listed in `scripts/setup.mjs`, checked against `allowCrossMarketplaceDependenciesOn` in CI), then this marketplace, then installs the plugin:
 
     ```sh
-    /plugin marketplace add Jubstaaa/skills
-    /plugin install jubstaa-skills@jubstaa-skills
+    curl -fsSL https://raw.githubusercontent.com/Jubstaaa/skills/main/scripts/setup.mjs | node --input-type=module
     ```
+
+    In PowerShell:
+
+    ```powershell
+    irm https://raw.githubusercontent.com/Jubstaaa/skills/main/scripts/setup.mjs | node --input-type=module
+    ```
+
+3. Start `claude` and run `/plugin configure jubstaa-skills@jubstaa-skills` to enter the three tokens. They go to the system credential store, never to a file. Restart Claude Code afterwards.
 
     | Option                        | Token                                               |
     | ----------------------------- | --------------------------------------------------- |
@@ -45,11 +52,9 @@ Install it as a plugin (steps under [New machine](#new-machine)), or copy a fold
     | `digitalocean_token`          | DigitalOcean API token, default team                |
     | `digitalocean_prosbase_token` | DigitalOcean API token, `prosbase` team             |
 
-    Change them later with `/plugin configure jubstaa-skills@jubstaa-skills`, then restart Claude Code.
-
-3. Open `/mcp` and authenticate `glitchtip` in the browser (OAuth, no stored token). `chrome-devtools` needs Chrome installed; Cloudflare's server comes with the `cloudflare` dependency.
-4. On a machine that had these servers configured by hand, remove `github`, `digitalocean` and `digitalocean-prosbase` from `~/.claude.json` so they do not load twice.
-5. Turn on auto-update for this marketplace in `/plugin` (Marketplaces tab); third-party marketplaces do not auto-update by default. Refresh by hand with `/plugin marketplace update jubstaa-skills`.
+4. Open `/mcp` and authenticate `glitchtip` in the browser (OAuth, no stored token). `chrome-devtools` needs Chrome installed; Cloudflare's server comes with the `cloudflare` dependency.
+5. On a machine that had these servers configured by hand, remove `github`, `digitalocean` and `digitalocean-prosbase` from `~/.claude.json` so they do not load twice.
+6. Turn on auto-update for this marketplace in `/plugin` (Marketplaces tab); third-party marketplaces do not auto-update by default. Refresh by hand with `/plugin marketplace update jubstaa-skills`.
 
 ## Development
 

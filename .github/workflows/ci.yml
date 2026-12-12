@@ -26,6 +26,8 @@ jobs:
             build: false
             trivy: false
             gitleaks: true
+            scripts: |
+                setup:check
 
     check:
         if: always()
