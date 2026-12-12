@@ -10,7 +10,6 @@
     "scripts": {
         "format": "prettier --write .",
         "format:check": "prettier --check .",
-        "setup:check": "node scripts/setup.mjs --check",
         "test": "vitest run"
     },
     "devDependencies": {
