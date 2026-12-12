@@ -9,4 +9,5 @@ These apply to the main session and to every subagent whenever the task touches 
 - In repositories of other people follow their conventions; the strict standards apply to the owner's own repositories.
 - Review your own diff against these rules before opening a pull request, and put the sections "Hand-written code and why" and "Skills read" in the pull request body.
 - Never add CLAUDE.md or AGENTS.md files to a repository; repository documentation is the README only.
+- Before opening a pull request, `bun run verify` passes and the branch is pushed through the lefthook pre-push gate (verify, audit, alint); never skip it with `--no-verify` or `LEFTHOOK=0`. The plugin's PreToolUse hook blocks both, and blocks `gh pr create` until the branch is pushed.
 - Before opening a pull request, start the app with its documented local command (`docker compose up`) and check the browser console and logs for errors; never push screenshots into the repository.
