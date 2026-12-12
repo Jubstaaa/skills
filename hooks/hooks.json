@@ -4,38 +4,8 @@
             {
                 "hooks": [
                     {
-                        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/context.mjs\" SessionStart",
+                        "command": "cat \"${CLAUDE_PLUGIN_ROOT}/rules.md\"",
                         "type": "command"
-                    }
-                ]
-            }
-        ],
-        "SubagentStart": [
-            {
-                "hooks": [
-                    {
-                        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/context.mjs\" SubagentStart",
-                        "type": "command"
-                    }
-                ]
-            }
-        ],
-        "PreToolUse": [
-            {
-                "matcher": "Bash",
-                "hooks": [
-                    {
-                        "type": "command",
-                        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/guard.mjs\""
-                    }
-                ]
-            },
-            {
-                "matcher": "mcp__github__push_files|mcp__github__create_or_update_file|mcp__github__delete_file|mcp__github__create_pull_request",
-                "hooks": [
-                    {
-                        "type": "command",
-                        "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/guard.mjs\""
                     }
                 ]
             }

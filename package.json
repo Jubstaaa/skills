@@ -9,13 +9,11 @@
     "type": "module",
     "scripts": {
         "format": "prettier --write .",
-        "format:check": "prettier --check .",
-        "test": "vitest run"
+        "format:check": "prettier --check ."
     },
     "devDependencies": {
         "@jubstaa/config": "^4.1.1",
-        "prettier": "^3.10.1",
-        "vitest": "^5"
+        "prettier": "^3.10.1"
     },
     "packageManager": "bun@1.4.5"
 }

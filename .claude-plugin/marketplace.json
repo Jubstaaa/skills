@@ -9,7 +9,7 @@
         {
             "name": "jubstaa-skills",
             "source": "./",
-            "version": "0.16.1",
+            "version": "0.17.0",
             "description": "Library-first, shared tooling, README and migration skills for Jubstaaa projects.",
             "dependencies": [
                 "agent-skills",
