@@ -11,7 +11,7 @@ flowchart LR
     plugin --> hooks[SessionStart and SubagentStart hooks]
     hooks -->|scripts/context.mjs| rules[rules.md into every session]
     plugin --> guard[PreToolUse hook]
-    guard -->|scripts/guard.mjs| block[blocks --no-verify, LEFTHOOK=0 and gh pr create before push]
+    guard -->|scripts/guard.mjs| block[blocks skipping the git hooks and GitHub MCP writes]
     plugin --> mcp[MCP servers: DigitalOcean, Chrome DevTools, GlitchTip]
     plugin --> deps[Dependency plugins from their own marketplaces]
 ```
