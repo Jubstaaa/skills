@@ -13,7 +13,7 @@
         "test": "vitest run"
     },
     "devDependencies": {
-        "@jubstaa/config": "^4.1.0",
+        "@jubstaa/config": "^4.1.1",
         "prettier": "^3.10.1",
         "vitest": "^5"
     },
