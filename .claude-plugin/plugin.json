@@ -1,58 +1,21 @@
 {
     "name": "jubstaa-skills",
     "description": "Library-first, shared tooling, README and migration skills for Jubstaaa projects.",
-    "version": "0.14.0",
+    "version": "0.15.0",
     "author": {
         "name": "Jubstaaa",
         "url": "https://github.com/Jubstaaa"
     },
     "license": "MIT",
     "repository": "https://github.com/Jubstaaa/skills",
-    "userConfig": {
-        "github_token": {
-            "type": "string",
-            "title": "GitHub token",
-            "description": "Fine-grained GitHub personal access token for the GitHub MCP server.",
-            "sensitive": true,
-            "required": true
-        },
-        "digitalocean_token": {
-            "type": "string",
-            "title": "DigitalOcean token (default team)",
-            "description": "DigitalOcean API token of the default team.",
-            "sensitive": true,
-            "required": true
-        },
-        "digitalocean_prosbase_token": {
-            "type": "string",
-            "title": "DigitalOcean token (prosbase team)",
-            "description": "DigitalOcean API token of the prosbase team.",
-            "sensitive": true,
-            "required": true
-        }
-    },
     "mcpServers": {
-        "github": {
-            "type": "http",
-            "url": "https://api.githubcopilot.com/mcp/",
-            "headers": {
-                "Authorization": "Bearer ${user_config.github_token}",
-                "X-MCP-Toolsets": "repos,issues,pull_requests,actions"
-            }
-        },
         "digitalocean": {
-            "command": "npx",
-            "args": ["-y", "@digitalocean/mcp@1.6.10"],
-            "env": {
-                "DIGITALOCEAN_API_TOKEN": "${user_config.digitalocean_token}"
-            }
+            "type": "http",
+            "url": "https://mcp.digitalocean.com/mcp"
         },
         "digitalocean-prosbase": {
-            "command": "npx",
-            "args": ["-y", "@digitalocean/mcp@1.6.10"],
-            "env": {
-                "DIGITALOCEAN_API_TOKEN": "${user_config.digitalocean_prosbase_token}"
-            }
+            "type": "http",
+            "url": "https://mcp.digitalocean.com/mcp?team=prosbase"
         },
         "chrome-devtools": {
             "command": "npx",
