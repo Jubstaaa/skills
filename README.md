@@ -1,6 +1,6 @@
 # skills
 
-Claude Code plugin for Jubstaaa projects: the skills (library-first development, the shared tooling stack, moving existing repositories to stricter presets, a single README standard), the owner's standing rules added to every session by hooks, the MCP servers used day to day, and the day-to-day plugins as dependencies.
+Claude Code plugin for Jubstaaa projects: the skills (library-first development, the shared tooling stack, moving existing repositories to stricter presets, a single README standard), the owner's standing rules added to every session by hooks, a PreToolUse hook that blocks skipping the pre-push gate, the MCP servers used day to day, and the day-to-day plugins as dependencies.
 
 ## Architecture
 
@@ -10,6 +10,8 @@ flowchart LR
     plugin --> skills[skills/]
     plugin --> hooks[SessionStart and SubagentStart hooks]
     hooks -->|scripts/context.mjs| rules[rules.md into every session]
+    plugin --> guard[PreToolUse hook]
+    guard -->|scripts/guard.mjs| block[blocks --no-verify, LEFTHOOK=0 and gh pr create before push]
     plugin --> mcp[MCP servers: GitHub, DigitalOcean x2, Chrome DevTools, GlitchTip]
     plugin --> deps[Dependency plugins from their own marketplaces]
 ```
