@@ -1,7 +1,7 @@
 {
     "name": "jubstaa-skills",
     "description": "Library-first, shared tooling, README and migration skills for Jubstaaa projects.",
-    "version": "0.15.0",
+    "version": "0.16.0",
     "author": {
         "name": "Jubstaaa",
         "url": "https://github.com/Jubstaaa"
@@ -12,10 +12,6 @@
         "digitalocean": {
             "type": "http",
             "url": "https://mcp.digitalocean.com/mcp"
-        },
-        "digitalocean-prosbase": {
-            "type": "http",
-            "url": "https://mcp.digitalocean.com/mcp?team=prosbase"
         },
         "chrome-devtools": {
             "command": "npx",
