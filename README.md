@@ -12,11 +12,11 @@ flowchart LR
     hooks -->|scripts/context.mjs| rules[rules.md into every session]
     plugin --> guard[PreToolUse hook]
     guard -->|scripts/guard.mjs| block[blocks --no-verify, LEFTHOOK=0 and gh pr create before push]
-    plugin --> mcp[MCP servers: GitHub, DigitalOcean x2, Chrome DevTools, GlitchTip]
+    plugin --> mcp[MCP servers: DigitalOcean x2, Chrome DevTools, GlitchTip]
     plugin --> deps[Dependency plugins from their own marketplaces]
 ```
 
-The MCP servers and their token options are declared in `.claude-plugin/plugin.json`; tokens live in the system credential store, never in the repository.
+The MCP servers are declared in `.claude-plugin/plugin.json`. None takes a stored token: the remote ones sign in with OAuth in the browser, and GitHub work goes through the `gh` CLI, which keeps its own OAuth login.
 
 ## Getting started
 
@@ -31,25 +31,18 @@ Install it as a plugin (steps under [New machine](#new-machine)), or copy a fold
 
 ### New machine
 
-1. Install inside a Claude Code session, which asks for the three tokens and keeps them in the system credential store, never in a file. The dependency plugins are listed in this marketplace too, so no other marketplace has to be added first:
+1. Sign in to GitHub once with `gh auth login` (browser). Claude uses `gh` for every GitHub operation; there is no GitHub MCP server.
+2. Install inside a Claude Code session. The dependency plugins are listed in this marketplace too, so no other marketplace has to be added first:
 
     ```sh
     /plugin marketplace add Jubstaaa/skills
     /plugin install jubstaa-skills@jubstaa-skills
     ```
 
-    | Option                        | Token                                               |
-    | ----------------------------- | --------------------------------------------------- |
-    | `github_token`                | Fine-grained GitHub token for the GitHub MCP server |
-    | `digitalocean_token`          | DigitalOcean API token, default team                |
-    | `digitalocean_prosbase_token` | DigitalOcean API token, `prosbase` team             |
-
-    Change them later with `/plugin configure jubstaa-skills@jubstaa-skills`, then restart Claude Code.
-
-2. On a machine that installed the dependency plugins from their own marketplaces before 0.14.0, uninstall those copies in `/plugin` (Installed tab) so each skill loads once.
-3. Open `/mcp` and authenticate `glitchtip` in the browser (OAuth, no stored token). `chrome-devtools` needs Chrome installed; Cloudflare's server comes with the `cloudflare` dependency.
-4. On a machine that had these servers configured by hand, remove `github`, `digitalocean` and `digitalocean-prosbase` from `~/.claude.json` so they do not load twice.
-5. Turn on auto-update for this marketplace in `/plugin` (Marketplaces tab); third-party marketplaces do not auto-update by default. Refresh by hand with `/plugin marketplace update jubstaa-skills`.
+3. On a machine that installed the dependency plugins from their own marketplaces before 0.14.0, uninstall those copies in `/plugin` (Installed tab) so each skill loads once.
+4. Open `/mcp` and sign in with OAuth in the browser: `glitchtip`, `digitalocean` (pick the default team) and `digitalocean-prosbase` (pick the `prosbase` team). Both DigitalOcean entries use DigitalOcean's remote MCP Router; it exposes `find_tools`, `retrieve_schema` and `invoke_tool` over every DigitalOcean service. `chrome-devtools` needs Chrome installed; Cloudflare's server comes with the `cloudflare` dependency.
+5. On a machine that had these servers configured by hand, remove `github`, `digitalocean` and `digitalocean-prosbase` from `~/.claude.json` so they do not load twice. Delete the old GitHub and DigitalOcean tokens of earlier versions in their dashboards; nothing uses them now.
+6. Turn on auto-update for this marketplace in `/plugin` (Marketplaces tab); third-party marketplaces do not auto-update by default. Refresh by hand with `/plugin marketplace update jubstaa-skills`.
 
 ## Development
 
