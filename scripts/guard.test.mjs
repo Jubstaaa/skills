@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { decide } from './guard.mjs'
+import { decide, decideMcp } from './guard.mjs'
 
 const ORIGIN = 'https://github.com/Jubstaaa/brief.git'
 const fakeGit =
@@ -65,6 +65,23 @@ describe('decide', () => {
                 '/r',
                 fakeGit('', 'git@github.com:someone/x.git')
             )
+        ).toBeNull()
+    })
+})
+
+describe('decideMcp', () => {
+    it('blocks GitHub MCP writes to Jubstaaa repositories', () => {
+        expect(
+            decideMcp('mcp__github__push_files', { owner: 'Jubstaaa' })
+        ).toMatch(/pre-push gate/)
+    })
+
+    it('leaves reads and other owners alone', () => {
+        expect(
+            decideMcp('mcp__github__get_file_contents', { owner: 'Jubstaaa' })
+        ).toBeNull()
+        expect(
+            decideMcp('mcp__github__push_files', { owner: 'someone' })
         ).toBeNull()
     })
 })

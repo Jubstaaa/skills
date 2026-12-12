@@ -8,6 +8,17 @@ const GIT_WRITE = /\bgit\b[^;&|]*\b(?:push|commit)\b/
 const PR_CREATE = /\bgh\s+pr\s+create\b/
 const OWNER = /github\.com[:/]Jubstaaa\//i
 
+export function decideMcp(tool, input) {
+    if (
+        !/^mcp__github__(?:push_files|create_or_update_file|delete_file|create_pull_request)$/.test(
+            tool
+        )
+    )
+        return null
+    if (!/^Jubstaaa$/i.test(input?.owner ?? '')) return null
+    return 'Changing a Jubstaaa repository through the GitHub MCP server skips the pre-push gate. Commit in the checkout, `git push` (the hook runs verify, audit and alint), then `gh pr create`.'
+}
+
 export function decide(command, cwd, git = runGit) {
     if (GIT_WRITE.test(command) && BYPASS.test(command))
         return 'Pushing or committing without the lefthook hooks is blocked: the pre-push hook runs the local quality gate. Fix what it reports instead of skipping it.'
