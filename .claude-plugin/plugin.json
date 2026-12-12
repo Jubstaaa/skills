@@ -15,7 +15,7 @@
         },
         "digitalocean-prosbase": {
             "type": "http",
-            "url": "https://mcp.digitalocean.com/mcp"
+            "url": "https://mcp.digitalocean.com/mcp?team=prosbase"
         },
         "chrome-devtools": {
             "command": "npx",

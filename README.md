@@ -40,7 +40,7 @@ Install it as a plugin (steps under [New machine](#new-machine)), or copy a fold
     ```
 
 3. On a machine that installed the dependency plugins from their own marketplaces before 0.14.0, uninstall those copies in `/plugin` (Installed tab) so each skill loads once.
-4. Open `/mcp` and sign in with OAuth in the browser: `glitchtip`, `digitalocean` (pick the default team) and `digitalocean-prosbase` (pick the `prosbase` team). Both DigitalOcean entries use DigitalOcean's remote MCP Router; it exposes `find_tools`, `retrieve_schema` and `invoke_tool` over every DigitalOcean service. `chrome-devtools` needs Chrome installed; Cloudflare's server comes with the `cloudflare` dependency.
+4. Open `/mcp` and sign in with OAuth in the browser: `glitchtip`, `digitalocean` (pick the default team) and `digitalocean-prosbase` (pick the `prosbase` team). Both DigitalOcean entries use DigitalOcean's remote MCP Router (the second adds `?team=prosbase`, which the router ignores, because Claude Code merges two servers with the same URL); it exposes `find_tools`, `retrieve_schema` and `invoke_tool` over every DigitalOcean service. `chrome-devtools` needs Chrome installed; Cloudflare's server comes with the `cloudflare` dependency.
 5. On a machine that had these servers configured by hand, remove `github`, `digitalocean` and `digitalocean-prosbase` from `~/.claude.json` so they do not load twice. Delete the old GitHub and DigitalOcean tokens of earlier versions in their dashboards; nothing uses them now.
 6. Turn on auto-update for this marketplace in `/plugin` (Marketplaces tab); third-party marketplaces do not auto-update by default. Refresh by hand with `/plugin marketplace update jubstaa-skills`.
 
