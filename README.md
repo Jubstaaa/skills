@@ -27,13 +27,24 @@ Install it as a plugin (steps under [New machine](#new-machine)), or copy a fold
 | `standardize-existing-repo` | Measuring and applying strict lint and TypeScript presets safely         |
 | `readme-standard`           | Section set, order and language of every README                          |
 
+The dependency plugins cover the rest of a one-person company:
+
+| Area                   | Plugins                                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Engineering workflow   | `agent-skills` (Addy Osmani): TDD, debugging, review, security, CI/CD, shipping                                          |
+| Code and architecture  | `code-craftsmanship`, `systems-architecture` (wondel.ai), `typescript-lsp`                                               |
+| Frontend               | `vercel-react` (Vercel), `taste-skill`, `expo` (Expo team)                                                               |
+| Data                   | `postgres-best-practices` (Supabase)                                                                                     |
+| Platform and security  | `cloudflare`, `security-audit` (Cloudflare), `security-guidance`, `context7`                                             |
+| Product, UX and growth | `product-strategy`, `product-innovation`, `ux-design`, `marketing-cro`, `sales-influence`, `strategy-growth` (wondel.ai) |
+
 ### New machine
 
 1. Sign in to GitHub once with `gh auth login` (browser). Claude uses `gh` for every GitHub operation; there is no GitHub MCP server.
 2. Install inside a Claude Code session. The dependency plugins are listed in this marketplace too, so no other marketplace has to be added first:
 
     ```sh
-    /plugin marketplace add Jubstaaa/skills
+    /plugin marketplace add https://github.com/Jubstaaa/skills.git
     /plugin install jubstaa-skills@jubstaa-skills
     ```
 
@@ -48,6 +59,8 @@ Install it as a plugin (steps under [New machine](#new-machine)), or copy a fold
 bun install
 bun run format:check
 ```
+
+Every third-party source in `marketplace.json` is pinned to a commit (`ref` and `sha`); Renovate opens one pull request per repository when its branch moves. The wondel.ai, Vercel and Supabase entries list their skill folders here (`strict: false`), copied from the upstream marketplace: when Renovate bumps one of them, compare the upstream list and add new folders in the same pull request, or the new skills do not install.
 
 ## License
 

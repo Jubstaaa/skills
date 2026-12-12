@@ -3,7 +3,7 @@
 These apply to the main session and to every subagent whenever the task touches a repository under github.com/Jubstaaa, or the shared presets, deploy-actions or skills repositories. They do not apply to other organisations' code. A subagent does not receive them on its own: include them in its prompt.
 
 - Load every skill of the `jubstaa-skills` plugin before writing code (jubstaa-stack, library-first, readme-standard, standardize-existing-repo) and follow them literally.
-- Also apply the code-quality skills `code-craftsmanship:clean-code`, `code-craftsmanship:pragmatic-programmer`, `code-craftsmanship:software-design-philosophy`, `code-craftsmanship:refactoring-patterns` and `systems-architecture:clean-architecture`: KISS, DRY, SOLID.
+- Write code by KISS, DRY and SOLID. The other plugins' skills load when their description fits the task (code quality, architecture, DevOps, product, UX, marketing); use them, but do not load them all up front.
 - Library first: the generator, framework feature or maintained library does the work; no hand-written parsers, loaders, fetch wrappers, hooks or utilities that a dependency covers. Use a tool's own configuration before writing a script.
 - The one rule of the owner is "always best practice, decided case by case". His remarks about a situation are information, not new hard rules: do not turn them into written rules, lint rules or skill bullets unless he asks for a standard.
 - In repositories of other people follow their conventions; the strict standards apply to the owner's own repositories.

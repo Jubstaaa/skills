@@ -9,7 +9,7 @@
         {
             "name": "jubstaa-skills",
             "source": "./",
-            "version": "0.17.0",
+            "version": "0.18.0",
             "description": "Library-first, shared tooling, README and migration skills for Jubstaaa projects.",
             "dependencies": [
                 "agent-skills",
@@ -20,7 +20,16 @@
                 "security-guidance",
                 "typescript-lsp",
                 "taste-skill",
-                "security-audit"
+                "security-audit",
+                "product-strategy",
+                "ux-design",
+                "product-innovation",
+                "marketing-cro",
+                "sales-influence",
+                "strategy-growth",
+                "vercel-react",
+                "expo",
+                "postgres-best-practices"
             ]
         },
         {
@@ -72,8 +81,7 @@
                 "./pragmatic-programmer",
                 "./domain-driven-design",
                 "./working-with-legacy-code",
-                "./technical-documentation",
-                "./harness-audit"
+                "./technical-documentation"
             ]
         },
         {
@@ -91,8 +99,7 @@
                 "./system-design",
                 "./clean-architecture",
                 "./release-it",
-                "./high-perf-browser",
-                "./team-topologies"
+                "./high-perf-browser"
             ]
         },
         {
@@ -155,6 +162,160 @@
                     }
                 }
             }
+        },
+        {
+            "name": "product-strategy",
+            "description": "Product strategy skills by wondel.ai (MIT): Jobs to Be Done, The Mom Test, pricing, lean analytics.",
+            "source": {
+                "source": "url",
+                "url": "https://github.com/wondelai/skills.git",
+                "ref": "main",
+                "sha": "436074a61568d7805e94607bdedec4a73784a6da"
+            },
+            "strict": false,
+            "skills": [
+                "./jobs-to-be-done",
+                "./negotiation",
+                "./mom-test",
+                "./monetizing-innovation",
+                "./lean-analytics"
+            ]
+        },
+        {
+            "name": "ux-design",
+            "description": "UX and UI design skills by wondel.ai (MIT): Refactoring UI, usability heuristics, typography, microinteractions.",
+            "source": {
+                "source": "url",
+                "url": "https://github.com/wondelai/skills.git",
+                "ref": "main",
+                "sha": "436074a61568d7805e94607bdedec4a73784a6da"
+            },
+            "strict": false,
+            "skills": [
+                "./refactoring-ui",
+                "./ios-hig-design",
+                "./ux-heuristics",
+                "./hooked-ux",
+                "./improve-retention",
+                "./web-typography",
+                "./top-design",
+                "./design-everyday-things",
+                "./lean-ux",
+                "./microinteractions",
+                "./steve-jobs-design-review"
+            ]
+        },
+        {
+            "name": "product-innovation",
+            "description": "Product discovery skills by wondel.ai (MIT): Lean Startup, design sprints, Inspired, continuous discovery.",
+            "source": {
+                "source": "url",
+                "url": "https://github.com/wondelai/skills.git",
+                "ref": "main",
+                "sha": "436074a61568d7805e94607bdedec4a73784a6da"
+            },
+            "strict": false,
+            "skills": [
+                "./lean-startup",
+                "./design-sprint",
+                "./inspired-product",
+                "./continuous-discovery",
+                "./37signals-way"
+            ]
+        },
+        {
+            "name": "marketing-cro",
+            "description": "Marketing and conversion skills by wondel.ai (MIT): CRO methodology, StoryBrand, one-page marketing.",
+            "source": {
+                "source": "url",
+                "url": "https://github.com/wondelai/skills.git",
+                "ref": "main",
+                "sha": "436074a61568d7805e94607bdedec4a73784a6da"
+            },
+            "strict": false,
+            "skills": [
+                "./cro-methodology",
+                "./storybrand-messaging",
+                "./scorecard-marketing",
+                "./contagious",
+                "./one-page-marketing"
+            ]
+        },
+        {
+            "name": "sales-influence",
+            "description": "Sales and messaging skills by wondel.ai (MIT): influence psychology, offers, Made to Stick.",
+            "source": {
+                "source": "url",
+                "url": "https://github.com/wondelai/skills.git",
+                "ref": "main",
+                "sha": "436074a61568d7805e94607bdedec4a73784a6da"
+            },
+            "strict": false,
+            "skills": [
+                "./influence-psychology",
+                "./predictable-revenue",
+                "./made-to-stick",
+                "./hundred-million-offers"
+            ]
+        },
+        {
+            "name": "strategy-growth",
+            "description": "Business strategy and growth skills by wondel.ai (MIT): positioning, Blue Ocean, cold start.",
+            "source": {
+                "source": "url",
+                "url": "https://github.com/wondelai/skills.git",
+                "ref": "main",
+                "sha": "436074a61568d7805e94607bdedec4a73784a6da"
+            },
+            "strict": false,
+            "skills": [
+                "./crossing-the-chasm",
+                "./blue-ocean-strategy",
+                "./traction-eos",
+                "./obviously-awesome",
+                "./good-strategy-bad-strategy",
+                "./cold-start-problem"
+            ]
+        },
+        {
+            "name": "vercel-react",
+            "description": "React, React Native and web interface guidelines from Vercel's engineering team.",
+            "source": {
+                "source": "url",
+                "url": "https://github.com/vercel-labs/agent-skills.git",
+                "ref": "main",
+                "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+            },
+            "strict": false,
+            "skills": [
+                "./skills/react-best-practices",
+                "./skills/composition-patterns",
+                "./skills/react-native-skills",
+                "./skills/web-design-guidelines"
+            ]
+        },
+        {
+            "name": "expo",
+            "description": "Expo and React Native skills from the Expo team (MIT).",
+            "source": {
+                "source": "git-subdir",
+                "url": "https://github.com/expo/skills.git",
+                "path": "plugins/expo",
+                "ref": "main",
+                "sha": "6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f"
+            }
+        },
+        {
+            "name": "postgres-best-practices",
+            "description": "Postgres query, schema and configuration best practices from Supabase (MIT).",
+            "source": {
+                "source": "url",
+                "url": "https://github.com/supabase/agent-skills.git",
+                "ref": "main",
+                "sha": "c9be0e931b7930f7d02126d04774d904c381e7d7"
+            },
+            "strict": false,
+            "skills": ["./skills/supabase-postgres-best-practices"]
         }
     ]
 }
