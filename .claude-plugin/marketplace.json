@@ -9,7 +9,7 @@
         {
             "name": "jubstaa-skills",
             "source": "./",
-            "version": "0.18.0",
+            "version": "0.18.1",
             "description": "Library-first, shared tooling, README and migration skills for Jubstaaa projects.",
             "dependencies": [
                 "agent-skills",
@@ -27,7 +27,10 @@
                 "marketing-cro",
                 "sales-influence",
                 "strategy-growth",
-                "vercel-react",
+                "react-best-practices",
+                "composition-patterns",
+                "react-native-skills",
+                "web-design-guidelines",
                 "expo",
                 "postgres-best-practices"
             ]
@@ -278,21 +281,56 @@
             ]
         },
         {
-            "name": "vercel-react",
-            "description": "React, React Native and web interface guidelines from Vercel's engineering team.",
+            "name": "react-best-practices",
+            "description": "React and Next.js performance rules from Vercel's engineering team.",
             "source": {
-                "source": "url",
+                "source": "git-subdir",
                 "url": "https://github.com/vercel-labs/agent-skills.git",
+                "path": "skills/react-best-practices",
                 "ref": "main",
                 "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97"
             },
             "strict": false,
-            "skills": [
-                "./skills/react-best-practices",
-                "./skills/composition-patterns",
-                "./skills/react-native-skills",
-                "./skills/web-design-guidelines"
-            ]
+            "skills": ["./"]
+        },
+        {
+            "name": "composition-patterns",
+            "description": "React component composition patterns from Vercel's engineering team.",
+            "source": {
+                "source": "git-subdir",
+                "url": "https://github.com/vercel-labs/agent-skills.git",
+                "path": "skills/composition-patterns",
+                "ref": "main",
+                "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+            },
+            "strict": false,
+            "skills": ["./"]
+        },
+        {
+            "name": "react-native-skills",
+            "description": "React Native and Expo performance practices from Vercel's engineering team.",
+            "source": {
+                "source": "git-subdir",
+                "url": "https://github.com/vercel-labs/agent-skills.git",
+                "path": "skills/react-native-skills",
+                "ref": "main",
+                "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+            },
+            "strict": false,
+            "skills": ["./"]
+        },
+        {
+            "name": "web-design-guidelines",
+            "description": "Web interface guidelines review from Vercel's engineering team.",
+            "source": {
+                "source": "git-subdir",
+                "url": "https://github.com/vercel-labs/agent-skills.git",
+                "path": "skills/web-design-guidelines",
+                "ref": "main",
+                "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+            },
+            "strict": false,
+            "skills": ["./"]
         },
         {
             "name": "expo",
@@ -309,13 +347,14 @@
             "name": "postgres-best-practices",
             "description": "Postgres query, schema and configuration best practices from Supabase (MIT).",
             "source": {
-                "source": "url",
+                "source": "git-subdir",
                 "url": "https://github.com/supabase/agent-skills.git",
+                "path": "skills/supabase-postgres-best-practices",
                 "ref": "main",
                 "sha": "c9be0e931b7930f7d02126d04774d904c381e7d7"
             },
             "strict": false,
-            "skills": ["./skills/supabase-postgres-best-practices"]
+            "skills": ["./"]
         }
     ]
 }
