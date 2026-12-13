@@ -20,10 +20,6 @@
                 "chrome-devtools-mcp@1.15.0"
             ]
         },
-        "glitchtip": {
-            "type": "http",
-            "url": "https://errors.webgooh.tech/mcp"
-        },
         "grafana": {
             "type": "http",
             "url": "https://mcp.grafana.com/mcp"
