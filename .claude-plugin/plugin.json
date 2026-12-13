@@ -24,6 +24,14 @@
         "grafana": {
             "type": "http",
             "url": "https://mcp.grafana.com/mcp"
+        },
+        "sentry": {
+            "type": "http",
+            "url": "https://mcp.sentry.dev/mcp"
+        },
+        "infisical": {
+            "type": "http",
+            "url": "https://eu.infisical.com/api/mcp"
         }
     }
 }
