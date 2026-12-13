@@ -9,7 +9,7 @@
         {
             "name": "jubstaa-skills",
             "source": "./",
-            "version": "0.19.0",
+            "version": "0.20.0",
             "description": "Library-first, shared tooling, README and migration skills for Jubstaaa projects.",
             "dependencies": [
                 "agent-skills",
@@ -45,7 +45,9 @@
                 "sha": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6"
             },
             "strict": false,
-            "skills": ["./skills/security-audit"]
+            "skills": [
+                "./skills/security-audit"
+            ]
         },
         {
             "name": "agent-skills",
@@ -114,7 +116,9 @@
                 "ref": "main",
                 "sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0"
             },
-            "skills": ["./skills/taste-skill"]
+            "skills": [
+                "./skills/taste-skill"
+            ]
         },
         {
             "name": "context7",
@@ -152,7 +156,9 @@
             "lspServers": {
                 "typescript": {
                     "command": "typescript-language-server",
-                    "args": ["--stdio"],
+                    "args": [
+                        "--stdio"
+                    ],
                     "extensionToLanguage": {
                         ".ts": "typescript",
                         ".tsx": "typescriptreact",
@@ -291,7 +297,9 @@
                 "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97"
             },
             "strict": false,
-            "skills": ["./"]
+            "skills": [
+                "./"
+            ]
         },
         {
             "name": "composition-patterns",
@@ -304,7 +312,9 @@
                 "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97"
             },
             "strict": false,
-            "skills": ["./"]
+            "skills": [
+                "./"
+            ]
         },
         {
             "name": "react-native-skills",
@@ -317,7 +327,9 @@
                 "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97"
             },
             "strict": false,
-            "skills": ["./"]
+            "skills": [
+                "./"
+            ]
         },
         {
             "name": "web-design-guidelines",
@@ -330,7 +342,9 @@
                 "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97"
             },
             "strict": false,
-            "skills": ["./"]
+            "skills": [
+                "./"
+            ]
         },
         {
             "name": "expo",
@@ -354,7 +368,9 @@
                 "sha": "c9be0e931b7930f7d02126d04774d904c381e7d7"
             },
             "strict": false,
-            "skills": ["./"]
+            "skills": [
+                "./"
+            ]
         }
     ]
 }
