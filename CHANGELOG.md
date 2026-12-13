@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.21.0](https://github.com/Jubstaaa/skills/compare/v0.20.1...v0.21.0) (2026-12-13)
+
+
+### Features
+
+* ship the shadcn MCP server with the plugin ([#84](https://github.com/Jubstaaa/skills/issues/84)) ([a8bae30](https://github.com/Jubstaaa/skills/commit/a8bae30dc3a4cc093920fbbb95320d104960e3ec))
+
 ## [0.20.1](https://github.com/Jubstaaa/skills/compare/v0.20.0...v0.20.1) (2026-12-13)
 
 
