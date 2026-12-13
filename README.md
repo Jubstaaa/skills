@@ -10,7 +10,7 @@ flowchart LR
     plugin --> skills[skills/]
     plugin --> hooks[SessionStart hook]
     hooks -->|cat| rules[rules.md into every session]
-    plugin --> mcp[MCP servers: DigitalOcean, Chrome DevTools, GlitchTip, Grafana Cloud, Sentry, Infisical]
+    plugin --> mcp[MCP servers: DigitalOcean, Chrome DevTools, Grafana Cloud, Sentry, Infisical]
     plugin --> deps[Dependency plugins, pinned in this marketplace]
 ```
 
@@ -49,7 +49,7 @@ The dependency plugins cover the rest of a one-person company:
     ```
 
 3. On a machine that installed the dependency plugins from their own marketplaces before 0.14.0, uninstall those copies in `/plugin` (Installed tab) so each skill loads once.
-4. Open `/mcp` and sign in with OAuth in the browser: `glitchtip`, `digitalocean`, `grafana`, `sentry` and `infisical`. `grafana` is Grafana Cloud's hosted MCP server; pick the stack on the consent page, and it queries the stack's Loki logs and Prometheus metrics. `sentry` is Sentry's hosted MCP server; it reads issues and events of the EU organization. `infisical` is Infisical Cloud EU's MCP server; it reads and manages secrets in the projects the signed-in account can reach. `digitalocean` is DigitalOcean's remote MCP Router; it exposes `find_tools`, `retrieve_schema` and `invoke_tool` over every DigitalOcean service. `chrome-devtools` needs Chrome installed; Cloudflare's server comes with the `cloudflare` dependency.
+4. Open `/mcp` and sign in with OAuth in the browser: `digitalocean`, `grafana`, `sentry` and `infisical`. `grafana` is Grafana Cloud's hosted MCP server; pick the stack on the consent page, and it queries the stack's Loki logs and Prometheus metrics. `sentry` is Sentry's hosted MCP server; it reads issues and events of the EU organization. `infisical` is Infisical Cloud EU's MCP server; it reads and manages secrets in the projects the signed-in account can reach. `digitalocean` is DigitalOcean's remote MCP Router; it exposes `find_tools`, `retrieve_schema` and `invoke_tool` over every DigitalOcean service. `chrome-devtools` needs Chrome installed; Cloudflare's server comes with the `cloudflare` dependency.
 5. On a machine that had these servers configured by hand, remove `github`, `digitalocean` and `digitalocean-prosbase` from `~/.claude.json` so they do not load twice. Delete the old GitHub and DigitalOcean tokens of earlier versions in their dashboards; nothing uses them now.
 6. Turn on auto-update for this marketplace in `/plugin` (Marketplaces tab); third-party marketplaces do not auto-update by default. Refresh by hand with `/plugin marketplace update jubstaa-skills`.
 
