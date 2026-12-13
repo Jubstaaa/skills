@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.1](https://github.com/Jubstaaa/skills/compare/v0.20.0...v0.20.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* drop the GlitchTip MCP server, retired for Sentry ([#80](https://github.com/Jubstaaa/skills/issues/80)) ([174ba82](https://github.com/Jubstaaa/skills/commit/174ba82c569ba2c4be34eb8a8e40fe94e8d48f29))
+
 ## [0.20.0](https://github.com/Jubstaaa/skills/compare/v0.19.0...v0.20.0) (2026-12-13)
 
 
