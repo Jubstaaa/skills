@@ -19,7 +19,7 @@
                 "context7",
                 "security-guidance",
                 "typescript-lsp",
-                "taste-skill",
+                "impeccable",
                 "security-audit",
                 "product-strategy",
                 "ux-design",
@@ -108,17 +108,15 @@
             ]
         },
         {
-            "name": "taste-skill",
-            "description": "Frontend design taste skill by Leonxlnx (MIT).",
+            "name": "impeccable",
+            "description": "Frontend design skill by Paul Bakaus (Apache 2.0): design, critique, audit and polish of web and app UI, with an anti-pattern detector.",
             "source": {
-                "source": "url",
-                "url": "https://github.com/Leonxlnx/taste-skill.git",
+                "source": "git-subdir",
+                "url": "https://github.com/pbakaus/impeccable.git",
+                "path": "plugin",
                 "ref": "main",
-                "sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0"
-            },
-            "skills": [
-                "./skills/taste-skill"
-            ]
+                "sha": "f62fb69834780a3794a15656a1121ed51e915c05"
+            }
         },
         {
             "name": "context7",
