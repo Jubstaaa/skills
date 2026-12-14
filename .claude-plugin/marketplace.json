@@ -5,6 +5,9 @@
         "name": "Jubstaaa",
         "url": "https://github.com/Jubstaaa"
     },
+    "allowCrossMarketplaceDependenciesOn": [
+        "claude-plugins-official"
+    ],
     "plugins": [
         {
             "name": "jubstaa-skills",
@@ -32,7 +35,8 @@
                 "react-native-skills",
                 "web-design-guidelines",
                 "expo",
-                "postgres-best-practices"
+                "postgres-best-practices",
+                "claude-code-setup@claude-plugins-official"
             ]
         },
         {

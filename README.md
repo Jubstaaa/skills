@@ -29,14 +29,14 @@ Install it as a plugin (steps under [New machine](#new-machine)), or copy a fold
 
 The dependency plugins cover the rest of a one-person company:
 
-| Area                   | Plugins                                                                                                                                                 |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Engineering workflow   | `agent-skills` (Addy Osmani): TDD, debugging, review, security, CI/CD, shipping                                                                         |
-| Code and architecture  | `code-craftsmanship`, `systems-architecture` (wondel.ai), `typescript-lsp`                                                                              |
-| Frontend               | `react-best-practices`, `composition-patterns`, `react-native-skills`, `web-design-guidelines` (Vercel), `impeccable` (Paul Bakaus), `expo` (Expo team) |
-| Data                   | `postgres-best-practices` (Supabase)                                                                                                                    |
-| Platform and security  | `cloudflare`, `security-audit` (Cloudflare), `security-guidance`, `context7`                                                                            |
-| Product, UX and growth | `product-strategy`, `product-innovation`, `ux-design`, `marketing-cro`, `sales-influence`, `strategy-growth` (wondel.ai)                                |
+| Area                   | Plugins                                                                                                                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Engineering workflow   | `agent-skills` (Addy Osmani): TDD, debugging, review, security, CI/CD, shipping                                                                                                       |
+| Code and architecture  | `code-craftsmanship`, `systems-architecture` (wondel.ai), `typescript-lsp`                                                                                                            |
+| Frontend               | `react-best-practices`, `composition-patterns`, `react-native-skills`, `web-design-guidelines` (Vercel), `impeccable` (Paul Bakaus), `expo` (Expo team)                               |
+| Data                   | `postgres-best-practices` (Supabase)                                                                                                                                                  |
+| Platform and security  | `cloudflare`, `security-audit` (Cloudflare), `security-guidance`, `context7`, `claude-code-setup` (from Anthropic's `claude-plugins-official`, which Claude Code adds on first start) |
+| Product, UX and growth | `product-strategy`, `product-innovation`, `ux-design`, `marketing-cro`, `sales-influence`, `strategy-growth` (wondel.ai)                                                              |
 
 ### New machine
 
