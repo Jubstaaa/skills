@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.22.0](https://github.com/Jubstaaa/skills/compare/v0.21.0...v0.22.0) (2026-12-15)
+
+
+### Features
+
+* cut the context every session pays for ([#94](https://github.com/Jubstaaa/skills/issues/94)) ([5b33cc2](https://github.com/Jubstaaa/skills/commit/5b33cc209ff1144cbb2ef7cd9e753a272c4479d2))
+* replace taste-skill with impeccable ([#90](https://github.com/Jubstaaa/skills/issues/90)) ([c98f277](https://github.com/Jubstaaa/skills/commit/c98f277b17c93dfa0e49550e4a60703a3e444d71))
+
 ## [0.21.0](https://github.com/Jubstaaa/skills/compare/v0.20.1...v0.21.0) (2026-12-13)
 
 
