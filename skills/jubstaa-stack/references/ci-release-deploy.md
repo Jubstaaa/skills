@@ -1,0 +1,18 @@
+# CI, release and deploy
+
+## Shared pieces
+
+| Need      | Use                                                                                                                                                                                                                                                                                                                       |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PR checks | Reusable workflows in https://github.com/Jubstaaa/deploy-actions: `quality-gate`, `doctor`, `pr-title`                                                                                                                                                                                                                    |
+| Release   | The `release-please` composite action of `deploy-actions`, authenticated with a GitHub App token, never a personal token                                                                                                                                                                                                  |
+| Deploy    | Containers and static sites on the droplet: Kamal 2 through the `ssh` and `kamal` actions of `deploy-actions`, deploy config in the app repository; a static site ships as an `nginx-unprivileged` image. Worker apps that do not belong on the droplet: Cloudflare Workers static assets through the `cloudflare` action |
+
+## Rules
+
+- CI: the pull-request workflow calls the shared `quality-gate` from a job named `gate`, followed by a job named `check` that `needs` it and any extra job (e2e, image, docker) and fails unless all succeeded. The gate runs format, lint, typecheck, test, knip, jscpd, depcruise, build, audit, alint, actionlint, zizmor, hadolint and Trivy: run the same scripts locally before pushing.
+- Deploy runs only after the CI gate passed for the same commit: the deploy job `needs` the gate, or is triggered by its successful `workflow_run` on that SHA. Production migrations run the tool's migrate command on versioned migration files (for example `drizzle-kit migrate`), never a schema push.
+- Deploy only when the shipped code changes. A commit that touches only files outside the artifact (`.github/**`, `*.md`, `renovate.json`, `lefthook.yml`, `compose.yaml`, `.devcontainer/**`) does not redeploy: the deploy trigger ignores those paths, or the image tag comes from the build context, so a CI pin bump does not rebuild and redeploy identical bytes.
+- One deploy at a time per host: apps that share a droplet never pull, deploy or prune at the same moment. A per-repository `concurrency` group does not serialize deploys of different repositories, and neither do Kamal's per-app locks.
+- Release-please repositories: the commit type says what users receive. `feat` and `fix` are only for changes to what ships (the package, the app, the extension, the action). The dev environment (`compose.yaml`, `.devcontainer/`, the Dockerfile dev stage), CI, hooks, Renovate config and the docs site are `build`, `ci`, `chore` or `docs`. Renovate commits runtime dependency updates as `fix(deps)` on purpose, so the update ships.
+- Workflow files such as `standard.yml`, `release-please.yml` and `rollback.yml` belong to each repository; nothing syncs them. They call `deploy-actions` pinned by SHA, and Renovate bumps those pins in the daily `jubstaa` pull request. Shared behaviour goes into the reusable workflows and actions of `deploy-actions`, not into copies.
