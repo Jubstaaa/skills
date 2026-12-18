@@ -5,7 +5,7 @@ description: Use when creating or editing a README.md in a Jubstaaa project. Def
 
 # README standard
 
-The README is the only project documentation: no `docs/` folder, no `CLAUDE.md` or `AGENTS.md`. Write in English, plain headings, no emoji, no badges wall.
+The README is the documentation. A `docs/` folder is a warning, not a refusal: keep one only where the surface has outgrown a single file — an action or a package per directory — or for architecture decision records. Agent instructions are not documentation and live in one `AGENTS.md` at the root, which links github.com/Jubstaaa/skills instead of restating it; `CLAUDE.md` and a nested `AGENTS.md` stay refused. Write in English, plain headings, no emoji, no badges wall.
 
 One README per repository. A folder gets its own README only when it is a published package inside a monorepo, because the registry shows that file.
 
