@@ -8,6 +8,6 @@ These apply to the main session and to every subagent whenever the task touches 
 - The one rule of the owner is "always best practice, decided case by case". His remarks about a situation are information, not new hard rules: do not turn them into written rules, lint rules or skill bullets unless he asks for a standard.
 - In repositories of other people follow their conventions; the strict standards apply to the owner's own repositories.
 - Review your own diff against these rules before opening a pull request, and put the sections "Hand-written code and why" and "Skills read" in the pull request body.
-- Never add CLAUDE.md or AGENTS.md files to a repository; repository documentation is the README only.
-- Before opening a pull request, `bun run verify` passes and the branch is pushed through the lefthook pre-push gate (verify, audit, alint); never skip it with `--no-verify` or `LEFTHOOK=0`. Branch protection still refuses to merge without a green `check`.
-- Before opening a pull request, start the app with its documented local command (`docker compose up`) and check the browser console and logs for errors; never push screenshots into the repository.
+- Agent instructions belong in one AGENTS.md at the repository root, pointing at the README and at github.com/Jubstaaa/skills rather than restating them; never a CLAUDE.md and never a nested AGENTS.md. Do not add one unasked.
+- Before opening a pull request, `bun run verify` passes and the branch is pushed with its hooks running. Do not skip a hook to silence what it reports; a hook that is itself broken is a bug to fix, and to report. Branch protection refuses to merge without a green `check`.
+- When the change affects what the app serves, start it with its documented local command and check the browser console and logs for errors. A change that cannot reach the running app — CI, workflows, release config, documentation — does not need it. Never push screenshots into the repository.
