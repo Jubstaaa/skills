@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.23.0](https://github.com/Jubstaaa/skills/compare/v0.22.0...v0.23.0) (2026-12-18)
+
+
+### Features
+
+* hold the written rules to best practice ([#97](https://github.com/Jubstaaa/skills/issues/97)) ([913bbf9](https://github.com/Jubstaaa/skills/commit/913bbf94dbe4f34be67c433c6ff5cc97acf6efaf))
+
 ## [0.22.0](https://github.com/Jubstaaa/skills/compare/v0.21.0...v0.22.0) (2026-12-15)
 
 
