@@ -120,7 +120,7 @@
                 "url": "https://github.com/anthropics/claude-plugins-official.git",
                 "path": "external_plugins/context7",
                 "ref": "main",
-                "sha": "c976f697a0dd0ea98e9836908c6954f490674239"
+                "sha": "c9308d8f85c0dd11919e9c9620743e5246980241"
             }
         },
         {
@@ -131,7 +131,7 @@
                 "url": "https://github.com/anthropics/claude-plugins-official.git",
                 "path": "plugins/security-guidance",
                 "ref": "main",
-                "sha": "c976f697a0dd0ea98e9836908c6954f490674239"
+                "sha": "c9308d8f85c0dd11919e9c9620743e5246980241"
             }
         },
         {
@@ -142,7 +142,7 @@
                 "url": "https://github.com/anthropics/claude-plugins-official.git",
                 "path": "plugins/typescript-lsp",
                 "ref": "main",
-                "sha": "c976f697a0dd0ea98e9836908c6954f490674239"
+                "sha": "c9308d8f85c0dd11919e9c9620743e5246980241"
             },
             "strict": false,
             "lspServers": {
