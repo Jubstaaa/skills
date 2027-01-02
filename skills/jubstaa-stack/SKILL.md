@@ -7,13 +7,14 @@ description: Use when creating a repository or touching tooling, CI, release, de
 
 Shared pieces live in public repositories. Use them; do not copy their contents into a project.
 
-| Need                                           | Use                                                                                                                                                    |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| ESLint, Prettier, tsconfig                     | `@jubstaa/config` (https://github.com/Jubstaaa/configs): `eslint/{base,library,next,node,react}`, `prettier`, `tsconfig/{base,library,next,node,vite}` |
-| CI, release, deploy                            | `deploy-actions` — read `references/ci-release-deploy.md`                                                                                              |
-| Local development, git hooks, tests            | Host toolchain, Docker for services, lefthook, vitest — read `references/local-development.md`                                                         |
-| Imports, packages, containers, performance     | `@jubstaa/config`, alint, Renovate — read `references/conventions.md`                                                                                  |
-| Branch and tag protection, repository metadata | `protect-main` — read `references/repository-settings.md`                                                                                              |
+| Need                                            | Use                                                                                                                                                    |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ESLint, Prettier, tsconfig                      | `@jubstaa/config` (https://github.com/Jubstaaa/configs): `eslint/{base,library,next,node,react}`, `prettier`, `tsconfig/{base,library,next,node,vite}` |
+| CI, release, deploy                             | `deploy-actions` — read `references/ci-release-deploy.md`                                                                                              |
+| Local development, git hooks, tests             | Host toolchain, Docker for services, lefthook, vitest — read `references/local-development.md`                                                         |
+| Imports, packages, containers, performance      | `@jubstaa/config`, alint, Renovate — read `references/conventions.md`                                                                                  |
+| Required documents, AGENTS.md, decision records | The `documentation-standard` skill                                                                                                                     |
+| Branch and tag protection, repository metadata  | `protect-main` — read `references/repository-settings.md`                                                                                              |
 
 Read the reference for the area you are touching; do not read all four.
 

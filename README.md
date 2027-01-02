@@ -1,6 +1,6 @@
 # skills
 
-Claude Code plugin for Jubstaaa projects: the skills (library-first development, the shared tooling stack, moving existing repositories to stricter presets, a single README standard), the owner's standing rules added to every session by a SessionStart hook, the MCP servers used day to day, and the day-to-day plugins as dependencies.
+Claude Code plugin for Jubstaaa projects: the skills (library-first development, the shared tooling stack, moving existing repositories to stricter presets, one documentation and README standard), the owner's standing rules added to every session by a SessionStart hook, the MCP servers used day to day, and the day-to-day plugins as dependencies.
 
 ## Architecture
 
@@ -20,12 +20,13 @@ The MCP servers are declared in `.claude-plugin/plugin.json`. None takes a store
 
 Install it as a plugin (steps under [New machine](#new-machine)), or copy a folder from `skills/` into `~/.claude/skills/`.
 
-| Skill                       | Use it for                                                               |
-| --------------------------- | ------------------------------------------------------------------------ |
-| `library-first`             | Searching for an existing library, action or service before writing code |
-| `jubstaa-stack`             | Which shared presets and workflows to use in a new or existing project   |
-| `standardize-existing-repo` | Measuring and applying strict lint and TypeScript presets safely         |
-| `readme-standard`           | Section set, order and language of every README                          |
+| Skill                       | Use it for                                                                     |
+| --------------------------- | ------------------------------------------------------------------------------ |
+| `library-first`             | Searching for an existing library, action or service before writing code       |
+| `jubstaa-stack`             | Which shared presets and workflows to use in a new or existing project         |
+| `standardize-existing-repo` | Measuring and applying strict lint and TypeScript presets safely               |
+| `documentation-standard`    | Required documents, AGENTS.md and decision record templates, keeping them true |
+| `readme-standard`           | Section set, order and language of every README                                |
 
 The dependency plugins cover the rest of a one-person company:
 
